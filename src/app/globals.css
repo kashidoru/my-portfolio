@@ -1,26 +1,305 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-text);
+  --font-sans: var(--font-ui);
+  --font-display: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ========================================
+   BASE TOKENS
+   ======================================== */
+
+:root {
+  /* Transitions for token crossfade */
+  --transition-tokens: 150ms ease;
+
+  /* Default font fallbacks */
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-dm-sans: "DM Sans", system-ui, sans-serif;
+  --font-barlow: "Barlow Condensed", system-ui, sans-serif;
+  --font-ibm-plex: "IBM Plex Sans", system-ui, sans-serif;
+  --font-atkinson: "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+
+/* ========================================
+   BRAND MODE - Editorial, warm, confident
+   ======================================== */
+
+:root[data-mode="brand"],
+:root {
+  /* Colors - Updated to match wireframe exactly */
+  --color-bg: #faf7f2;
+  --color-primary: #c0622f;
+  --color-accent: #c0622f;
+  --color-text: #1a1209;
+  --color-text-muted: #7a6a58;
+  --color-surface: #f0ebe3;
+  --color-border: #e5ddd4;
+  --color-chip-border: #c8bfb3;
+
+  /* Typography */
+  --font-display: var(--font-playfair);
+  --font-ui: var(--font-dm-sans);
+  --font-size-hero: 72px;
+  --font-size-body: 16px;
+  --line-height-body: 1.7;
+  --font-weight-display: 400;
+  --letter-spacing-hero: 0em;
+
+  /* Spacing */
+  --spacing-section: 60px;
+  --spacing-gap: 24px;
+  --spacing-card: 36px;
+
+  /* Radius */
+  --radius-card: 0px;
+  --radius-button: 0px;
+
+  /* Spring */
+  --spring-stiffness: 120;
+  --spring-damping: 14;
+}
+
+/* ========================================
+   ADVERTISING MODE - High contrast, punchy
+   ======================================== */
+
+:root[data-mode="advertising"] {
+  /* Colors - Updated to match wireframe exactly */
+  --color-bg: #000000;
+  --color-primary: #ff3a00;
+  --color-accent: #ff3a00;
+  --color-text: #ffffff;
+  --color-text-muted: #888888;
+  --color-surface: #111111;
+  --color-border: #1a1a1a;
+  --color-chip-border: #333333;
+
+  /* Typography */
+  --font-display: var(--font-barlow);
+  --font-ui: var(--font-barlow);
+  --font-size-hero: 120px;
+  --font-size-body: 15px;
+  --line-height-body: 1.4;
+  --font-weight-display: 900;
+  --letter-spacing-hero: -0.04em;
+
+  /* Spacing */
+  --spacing-section: 60px;
+  --spacing-gap: 24px;
+  --spacing-card: 16px;
+
+  /* Radius */
+  --radius-card: 0px;
+  --radius-button: 0px;
+
+  /* Spring */
+  --spring-stiffness: 160;
+  --spring-damping: 10;
+}
+
+/* ========================================
+   CORPORATE MODE - Precise, trustworthy
+   ======================================== */
+
+:root[data-mode="corporate"] {
+  /* Colors - Updated to match wireframe exactly */
+  --color-bg: #f0f2f5;
+  --color-primary: #1d4ed8;
+  --color-accent: #1d4ed8;
+  --color-text: #1a1a2e;
+  --color-text-muted: #64748b;
+  --color-surface: #ffffff;
+  --color-sidebar: #1e2532;
+  --color-border: #e2e8f0;
+
+  /* Typography */
+  --font-display: var(--font-ibm-plex);
+  --font-ui: var(--font-ibm-plex);
+  --font-size-hero: 40px;
+  --font-size-body: 14px;
+  --line-height-body: 1.6;
+  --font-weight-display: 600;
+  --letter-spacing-hero: 0em;
+
+  /* Spacing */
+  --spacing-section: 48px;
+  --spacing-gap: 16px;
+  --spacing-card: 24px;
+
+  /* Radius */
+  --radius-card: 6px;
+  --radius-button: 4px;
+
+  /* Spring */
+  --spring-stiffness: 140;
+  --spring-damping: 16;
+}
+
+/* ========================================
+   PUBLIC MODE - Accessible, inclusive
+   ======================================== */
+
+:root[data-mode="public"] {
+  /* Colors - Updated to match wireframe exactly */
+  --color-bg: #ffffff;
+  --color-primary: #1a5276;
+  --color-accent: #1a5276;
+  --color-text: #111111;
+  --color-text-muted: #555555;
+  --color-surface: #f8f8f8;
+  --color-border: #dddddd;
+
+  /* Typography */
+  --font-display: var(--font-atkinson);
+  --font-ui: var(--font-atkinson);
+  --font-size-hero: 40px;
+  --font-size-body: 17px;
+  --line-height-body: 1.8;
+  --font-weight-display: 700;
+  --letter-spacing-hero: 0em;
+
+  /* Spacing */
+  --spacing-section: 56px;
+  --spacing-gap: 28px;
+  --spacing-card: 32px;
+
+  /* Radius */
+  --radius-card: 0px;
+  --radius-button: 0px;
+
+  /* Spring */
+  --spring-stiffness: 100;
+  --spring-damping: 18;
+}
+
+/* ========================================
+   GLOBAL STYLES & TOKEN CROSSFADE
+   ======================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  transition:
+    background-color var(--transition-tokens),
+    color var(--transition-tokens),
+    border-color var(--transition-tokens),
+    box-shadow var(--transition-tokens);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-ui);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  margin: 0;
+  padding: 0;
+}
+
+/* Font family is NOT transitioned to avoid flash */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-display);
+  letter-spacing: var(--letter-spacing-hero);
+  margin: 0;
+}
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+
+/* Focus visible styles */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Skip to content link */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 24px;
+  background: var(--color-primary);
+  color: var(--color-bg);
+  z-index: 10000;
+  text-decoration: none;
+  border-radius: var(--radius-button);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+}
+
+.section {
+  padding-top: var(--spacing-section);
+  padding-bottom: var(--spacing-section);
+}
+
+/* Marquee animation for Advertising Mode shipped ticker */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
 }

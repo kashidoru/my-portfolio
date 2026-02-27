@@ -1,0 +1,69 @@
+import { Project } from '@/types';
+
+export const projects: Project[] = [
+  {
+    id: 'kcmi-library',
+    title: 'KCMI Library Management System',
+    description: 'Enterprise-grade library system with 15+ database models, reservation queues, automated fines, and React Native mobile app. Features DDC classification, QR code tracking, photo verification, and multi-role auth.',
+    tags: ['Next.js', 'Prisma', 'MySQL', 'React Native', 'Expo'],
+    thumbnail: '/projects/kcmi-library.jpg',
+    pullQuote: 'Built for the librarian who lost track of 200 books a year.',
+    metrics: { timeline: 'Capstone project', teamSize: 'Solo', impact: 'Serving KCMI Church' },
+    links: {
+      live: 'https://kcmi-library-system.vercel.app/',
+      github: 'https://github.com/kashidoru/kcmi-library-system',
+    },
+  },
+  {
+    id: 'rental-system',
+    title: 'Dress Rental & Reservation System',
+    description: 'Web-based rental platform for dress and costume reservations. Features inquiry system, sizing appointments, reservation calendar, automated late fees, and payment tracking. In progress — building with Next.js, Prisma, and PostgreSQL.',
+    tags: ['Next.js', 'Prisma', 'PostgreSQL', 'In Progress'],
+    thumbnail: '/projects/rental-system.jpg',
+    pullQuote: 'Authentication was not optional — customers needed to trust it.',
+    metrics: { timeline: 'In development', teamSize: 'Solo', impact: 'Rental business automation' },
+    links: {
+      github: 'https://github.com/kashidoru/rental-system',
+    },
+  },
+  {
+    id: '1',
+    title: 'Meridian Brand System',
+    description: 'Complete brand identity for a sustainable architecture firm.',
+    tags: ['brand identity', 'typography', 'guidelines'],
+    thumbnail: '/projects/meridian.jpg',
+    pullQuote: 'Identity before interface.',
+    metrics: { timeline: '6 months', teamSize: '3 designers', impact: '40% brand recall increase' },
+  },
+  {
+    id: '2',
+    title: 'Pulse Health Dashboard',
+    description: 'Data visualization system for hospital patient monitoring.',
+    tags: ['ui design', 'data viz', 'healthcare'],
+    thumbnail: '/projects/pulse.jpg',
+    pullQuote: 'Clarity saves lives.',
+    metrics: { timeline: '8 months', teamSize: '5 designers', impact: '60% faster decision time' },
+  },
+  {
+    id: '3',
+    title: 'Civic Voice Platform',
+    description: 'Accessible public consultation platform for local government.',
+    tags: ['accessibility', 'public sector', 'service design'],
+    thumbnail: '/projects/civic.jpg',
+    pullQuote: 'Design for everyone.',
+    metrics: { timeline: '12 months', teamSize: '4 designers', impact: 'WCAG 2.1 AA certified' },
+  },
+];
+
+export const personalInfo = {
+  name: 'Jade Lawrence S. Arcenal',
+  email: 'hello@jadelawrence.design',
+  bio: 'Junior Full-Stack Developer specializing in Next.js, Prisma, and MySQL. I build complete web and mobile systems with complex database architecture. My capstone project — an enterprise library management system with 18 database models, reservation queues, and automated fines — serves KCMI Church with both web dashboard and React Native mobile app.',
+  github: 'https://github.com/kashidoru',
+  stats: [
+    { label: 'Stack', value: 'Next.js' },
+    { label: 'ORM', value: 'Prisma' },
+    { label: 'Database', value: 'MySQL' },
+    { label: 'Mobile', value: 'Expo' },
+  ],
+};
