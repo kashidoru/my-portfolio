@@ -7,8 +7,17 @@ import { projects } from "@/data/projects";
 export function ProjectGrid() {
   const { layout, mode } = useMode();
   const isAdvertising = mode === "advertising";
+  const isBrand = mode === "brand";
 
   const getGridStyles = () => {
+    // Brand Mode: 2 columns per wireframe
+    if (isBrand) {
+      return {
+        gridTemplateColumns: "repeat(2, 1fr)",
+        gap: "32px",
+      };
+    }
+
     switch (layout.gridCols) {
       case 3:
         return {
@@ -42,7 +51,7 @@ export function ProjectGrid() {
         ...gridStyles,
       }}
     >
-      {projects.map((project, index) => (
+      {projects.slice(0, 2).map((project, index) => (
         <ProjectCard
           key={project.id}
           project={project}

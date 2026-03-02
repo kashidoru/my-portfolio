@@ -5,6 +5,16 @@ import { useMode } from "@/context/ModeContext";
 import { SpringBox } from "@/components/motion/SpringBox";
 import { MorphHeading, MorphText } from "@/components/motion/MorphText";
 import { Button } from "@/components/ui/Button";
+import {
+  AdvertisingHeadline,
+  ShippedTicker,
+  StatsBar,
+  SwingingFeatureCard,
+  OpenToWorkBadge,
+  LiveCounter,
+  AdvertisingWorkSection,
+  AdvertisingAboutSection,
+} from "@/components/advertising/AdvertisingLayout";
 import { projects } from "@/data/projects";
 
 export function Hero() {
@@ -54,163 +64,300 @@ export function Hero() {
   const isAdvertising = mode === "advertising";
   const isBrand = mode === "brand";
 
-  // Brand Mode hero per wireframe
+  // Brand Mode hero per wireframe - clean, no duplicate sections
   if (isBrand) {
     return (
-      <section
-        id="work"
-        className="pt-20 pb-16 px-16"
-        style={{ backgroundColor: "#faf7f2" }}
-      >
-        <div className="max-w-4xl">
-          {/* Eyebrow */}
-          <p
-            className="text-[11px] uppercase tracking-[0.18em] mb-5"
-            style={{ color: "#c0622f", fontFamily: "var(--font-dm-sans)" }}
-          >
-            Junior Full-Stack Developer
-          </p>
-
-          {/* Headline with italic "with intent" */}
-          <h1
-            className="text-7xl leading-none mb-6"
-            style={{
-              fontFamily: "var(--font-playfair)",
-              color: "#1a1209",
-              fontWeight: 400,
-            }}
-          >
-            Systems built
-            <br />
-            <span className="italic">with intent.</span>
-          </h1>
-
-          {/* Subhead */}
-          <p
-            className="text-base leading-relaxed max-w-md mb-10"
-            style={{ color: "#7a6a58", fontFamily: "var(--font-dm-sans)" }}
-          >
-            I build complete web systems — from data model to deployment — and I
-            care about why each decision is made, not just that it works.
-          </p>
-
-          {/* CTA Row */}
-          <div className="flex gap-4 items-center">
-            <a
-              href="#work"
-              className="px-8 py-3.5 text-white text-sm uppercase tracking-wide font-semibold"
-              style={{ backgroundColor: "#c0622f" }}
+      <section id="work" style={{ backgroundColor: "#faf7f2" }}>
+        {/* Top Hero Section */}
+        <div className="pt-20 pb-16 px-6">
+          <div className="max-w-full">
+            {/* Eyebrow */}
+            <p
+              className="text-[11px] uppercase tracking-[0.18em] mb-5"
+              style={{ color: "#c0622f", fontFamily: "var(--font-dm-sans)" }}
             >
-              See the work
-            </a>
-            <a
-              href="/systems"
-              className="text-sm italic underline"
-              style={{ color: "#7a6a58" }}
+              Junior Full-Stack Developer
+            </p>
+
+            {/* Headline with italic "with intent" */}
+            <h1
+              className="text-7xl leading-none mb-6"
+              style={{
+                fontFamily: "var(--font-playfair)",
+                color: "#1a1209",
+                fontWeight: 400,
+              }}
             >
-              View design system demo →
-            </a>
+              Systems built
+              <br />
+              <span className="italic">with intent.</span>
+            </h1>
+
+            {/* Subhead */}
+            <p
+              className="text-base leading-relaxed max-w-md mb-10"
+              style={{ color: "#7a6a58", fontFamily: "var(--font-dm-sans)" }}
+            >
+              I build complete web systems — from data model to deployment — and
+              I care about why each decision is made, not just that it works.
+            </p>
+
+            {/* CTA Row */}
+            <div className="flex gap-4 items-center">
+              <a
+                href="#work"
+                className="px-8 py-3.5 text-white text-sm uppercase tracking-wide font-semibold"
+                style={{ backgroundColor: "#c0622f" }}
+              >
+                See the work
+              </a>
+              <a
+                href="/systems"
+                className="text-sm italic underline"
+                style={{ color: "#7a6a58" }}
+              >
+                View design system demo →
+              </a>
+            </div>
           </div>
         </div>
 
-        {/* Stats Row */}
-        <div
-          className="flex gap-12 mt-16 py-10 border-y"
-          style={{ borderColor: "#e5ddd4" }}
-        >
-          {[
-            { value: "2", label: "Systems Deployed" },
-            { value: "18", label: "DB Models" },
-            { value: "6wks", label: "Fastest Delivery" },
-            { value: "500+", label: "Books Managed" },
-          ].map((stat) => (
-            <div key={stat.label}>
-              <div
-                className="text-4xl"
-                style={{
-                  fontFamily: "var(--font-playfair)",
-                  color: "#c0622f",
-                }}
-              >
-                {stat.value}
+        {/* How I Work & Think - Merged Section for Brand Mode */}
+        <div className="py-16 px-6 border-t" style={{ borderColor: "#e5ddd4" }}>
+          <div className="max-w-full mx-auto">
+            <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-start">
+              {/* Left: How I Work with Image */}
+              <div className="flex flex-col md:flex-row gap-6">
+                {/* Image placeholder */}
+                <div
+                  className="w-full md:w-1/2 aspect-square md:aspect-auto md:h-80 flex items-center justify-center shrink-0"
+                  style={{ backgroundColor: "#e5ddd4" }}
+                >
+                  <span
+                    className="text-xs uppercase tracking-wider"
+                    style={{ color: "#9a8a78" }}
+                  >
+                    Image
+                  </span>
+                </div>
+
+                {/* Content */}
+                <div className="flex-1">
+                  <h2
+                    className="text-3xl mb-4"
+                    style={{
+                      fontFamily: "var(--font-playfair)",
+                      color: "#1a1209",
+                      fontWeight: 400,
+                    }}
+                  >
+                    How I work.
+                  </h2>
+                  <div
+                    className="space-y-3 text-sm leading-relaxed"
+                    style={{ color: "#7a6a58" }}
+                  >
+                    <p>
+                      I am a junior full-stack developer based in the
+                      Philippines, specializing in Next.js, Prisma, and
+                      relational databases. I build complete systems — not just
+                      interfaces.
+                    </p>
+                    <p>
+                      I completed a government internship that required me to
+                      understand real constraints: low-bandwidth environments,
+                      non-technical users, and strict data handling
+                      requirements.
+                    </p>
+                    <p style={{ color: "#c0622f", fontStyle: "italic" }}>
+                      Currently studying system design patterns and writing my
+                      first meaningful tests.
+                    </p>
+                  </div>
+                </div>
               </div>
-              <div
-                className="text-[11px] uppercase tracking-wide mt-1"
-                style={{ color: "#7a6a58" }}
-              >
-                {stat.label}
+
+              {/* Right: How I Think */}
+              <div>
+                <h2
+                  className="text-3xl mb-6"
+                  style={{
+                    fontFamily: "var(--font-playfair)",
+                    color: "#1a1209",
+                    fontWeight: 400,
+                  }}
+                >
+                  How I think.
+                </h2>
+                <div className="space-y-6">
+                  {/* Principle 01 */}
+                  <div className="flex gap-4">
+                    <span
+                      className="text-4xl font-light shrink-0"
+                      style={{
+                        color: "#e5ddd4",
+                        fontFamily: "var(--font-playfair)",
+                      }}
+                    >
+                      01
+                    </span>
+                    <div>
+                      <h3
+                        className="font-semibold text-sm mb-1"
+                        style={{ color: "#1a1209" }}
+                      >
+                        Start with the data model
+                      </h3>
+                      <p
+                        className="text-sm leading-relaxed"
+                        style={{ color: "#7a6a58" }}
+                      >
+                        Every system decision flows from how the data is
+                        structured. I normalize before I build UI.
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Principle 02 */}
+                  <div className="flex gap-4">
+                    <span
+                      className="text-4xl font-light shrink-0"
+                      style={{
+                        color: "#e5ddd4",
+                        fontFamily: "var(--font-playfair)",
+                      }}
+                    >
+                      02
+                    </span>
+                    <div>
+                      <h3
+                        className="font-semibold text-sm mb-1"
+                        style={{ color: "#1a1209" }}
+                      >
+                        Authentication from day one
+                      </h3>
+                      <p
+                        className="text-sm leading-relaxed"
+                        style={{ color: "#7a6a58" }}
+                      >
+                        Adding auth later breaks architecture. I design role
+                        boundaries before writing a single route.
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Principle 03 */}
+                  <div className="flex gap-4">
+                    <span
+                      className="text-4xl font-light shrink-0"
+                      style={{
+                        color: "#e5ddd4",
+                        fontFamily: "var(--font-playfair)",
+                      }}
+                    >
+                      03
+                    </span>
+                    <div>
+                      <h3
+                        className="font-semibold text-sm mb-1"
+                        style={{ color: "#1a1209" }}
+                      >
+                        State machines govern workflows
+                      </h3>
+                      <p
+                        className="text-sm leading-relaxed"
+                        style={{ color: "#7a6a58" }}
+                      >
+                        Borrowing status, reservation flow, billing states — all
+                        explicit, never implicit.
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-          ))}
+          </div>
         </div>
       </section>
     );
   }
 
-  // Advertising Mode hero per wireframe
+  // Advertising Mode hero per wireframe - FULL LAYOUT
   if (isAdvertising) {
     return (
       <section
         id="work"
-        className="px-10 py-16"
+        className="pb-16"
         style={{
           backgroundColor: "#000000",
-          borderBottom: "1px solid #1a1a1a",
         }}
       >
-        <div className="max-w-6xl mx-auto">
-          {/* Label */}
-          <p
-            className="text-[11px] uppercase tracking-[0.2em] font-bold mb-3"
-            style={{ color: "#ff3a00" }}
-          >
-            Junior Full-Stack Developer — Available Now
-          </p>
+        {/* Top: Main Headline + Ticker */}
+        <div className="px-6 py-10">
+          <div className="max-w-full mx-auto">
+            {/* Headline at very top */}
+            <AdvertisingHeadline />
 
-          {/* Headline */}
-          <h1
-            className="text-[120px] font-black uppercase leading-[0.88] tracking-tight mb-5"
-            style={{
-              fontFamily: "var(--font-barlow)",
-              color: "#ffffff",
-            }}
-          >
-            Shipped.
-            <br />
-            On
-            <br />
-            <span style={{ color: "#ff3a00" }}>Time.</span>
-          </h1>
-
-          {/* Subtext */}
-          <p
-            className="text-lg tracking-wide max-w-lg leading-relaxed mb-7"
-            style={{ color: "#888888" }}
-          >
-            KCMI Library System — deployed in 6 weeks.
-            <br />
-            Next.js + Prisma + MySQL + React Native. For a real client.
-          </p>
-
-          {/* CTA Row */}
-          <div className="flex gap-4">
-            <a
-              href="#work"
-              className="px-9 py-3.5 text-white text-sm uppercase tracking-wide font-black"
-              style={{ backgroundColor: "#ff3a00" }}
-            >
-              See the work
-            </a>
-            <a
-              href="https://github.com/kashidoru"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-[#555555] uppercase tracking-wide font-bold underline"
-            >
-              View on GitHub →
-            </a>
+            {/* Shipped Ticker below headline */}
+            <div className="mt-8">
+              <ShippedTicker />
+            </div>
           </div>
         </div>
+
+        {/* Main Content Area: Featured Project + Stats */}
+        <div className="px-6 py-10">
+          <div className="max-w-full mx-auto">
+            <div className="grid md:grid-cols-2 gap-12 items-start">
+              {/* Left: Swinging Featured Card */}
+              <div className="pt-8">
+                <SwingingFeatureCard />
+              </div>
+
+              {/* Right: Stats + CTAs */}
+              <div className="space-y-8">
+                {/* Live Counter */}
+                <LiveCounter />
+
+                {/* Stats Bar */}
+                <StatsBar />
+
+                {/* Description */}
+                <p
+                  className="text-base leading-relaxed"
+                  style={{ color: "#888888" }}
+                >
+                  Full-stack web and mobile system for a real library managing
+                  500+ books. Librarians. Students. Admins. Role-based access,
+                  borrow workflows, 18 status states.
+                </p>
+
+                {/* CTA Row */}
+                <div className="flex gap-4 pt-4">
+                  <a
+                    href="#work"
+                    className="px-8 py-3 text-white text-xs uppercase tracking-wider font-black"
+                    style={{ backgroundColor: "#ff3a00" }}
+                  >
+                    See the work
+                  </a>
+                  <a
+                    href="https://github.com/kashidoru"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-3 text-xs uppercase tracking-wider font-bold underline"
+                    style={{ color: "#555555" }}
+                  >
+                    View on GitHub →
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Open to Work Badge - Fixed */}
+        <OpenToWorkBadge />
       </section>
     );
   }

@@ -4,10 +4,11 @@ export const projects: Project[] = [
   {
     id: 'kcmi-library',
     title: 'KCMI Library Management System',
-    description: 'Enterprise-grade library system with 15+ database models, reservation queues, automated fines, and React Native mobile app. Features DDC classification, QR code tracking, photo verification, and multi-role auth.',
+    description: 'Built a full-stack web system with real-time availability, borrowing workflows, and role-based access for librarians and students.',
     tags: ['Next.js', 'Prisma', 'MySQL', 'React Native', 'Expo'],
     thumbnail: '/projects/kcmi-library.jpg',
     pullQuote: 'Built for the librarian who lost track of 200 books a year.',
+    problemStatement: 'The library tracked 500+ books with paper records. Staff spent hours on borrowing and returns with no visibility into availability.',
     metrics: { timeline: 'Capstone project', teamSize: 'Solo', impact: 'Serving KCMI Church' },
     links: {
       live: 'https://kcmi-library-system.vercel.app/',
@@ -17,10 +18,11 @@ export const projects: Project[] = [
   {
     id: 'rental-system',
     title: 'Dress Rental & Reservation System',
-    description: 'Web-based rental platform for dress and costume reservations. Features inquiry system, sizing appointments, reservation calendar, automated late fees, and payment tracking. In progress — building with Next.js, Prisma, and PostgreSQL.',
+    description: 'Automated availability calendar, sizing appointments, and billing in one system.',
     tags: ['Next.js', 'Prisma', 'PostgreSQL', 'In Progress'],
     thumbnail: '/projects/rental-system.jpg',
     pullQuote: 'Authentication was not optional — customers needed to trust it.',
+    problemStatement: 'Rental businesses managed availability through DMs and spreadsheets — double-bookings were common.',
     metrics: { timeline: 'In development', teamSize: 'Solo', impact: 'Rental business automation' },
     links: {
       github: 'https://github.com/kashidoru/rental-system',

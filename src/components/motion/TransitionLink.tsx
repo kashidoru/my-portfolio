@@ -9,6 +9,7 @@ interface TransitionLinkProps {
   href: string;
   children: ReactNode;
   className?: string;
+  style?: React.CSSProperties;
 }
 
 // Color schemes for different pages
@@ -31,10 +32,19 @@ let transitionDirection: "to-systems" | "to-portfolio" = "to-systems";
 let targetColors = pageColors["/"];
 
 export function getTransitionState() {
-  return { isTransitioning, direction: transitionDirection, colors: targetColors };
+  return {
+    isTransitioning,
+    direction: transitionDirection,
+    colors: targetColors,
+  };
 }
 
-export function TransitionLink({ href, children, className }: TransitionLinkProps) {
+export function TransitionLink({
+  href,
+  children,
+  className,
+  style,
+}: TransitionLinkProps) {
   const router = useRouter();
   const [showSplash, setShowSplash] = useState(false);
 
@@ -77,12 +87,17 @@ export function TransitionLink({ href, children, className }: TransitionLinkProp
         setShowSplash(false);
       }, 900);
     },
-    [href, router]
+    [href, router],
   );
 
   return (
     <>
-      <Link href={href} onClick={handleClick} className={className}>
+      <Link
+        href={href}
+        onClick={handleClick}
+        className={className}
+        style={style}
+      >
         {children}
       </Link>
 
@@ -92,20 +107,22 @@ export function TransitionLink({ href, children, className }: TransitionLinkProp
           <>
             {/* Primary Splash */}
             <motion.div
-              initial={{ 
-                clipPath: transitionDirection === "to-systems" 
-                  ? "circle(0% at 100% 50%)"
-                  : "circle(0% at 0% 50%)"
+              initial={{
+                clipPath:
+                  transitionDirection === "to-systems"
+                    ? "circle(0% at 100% 50%)"
+                    : "circle(0% at 0% 50%)",
               }}
               animate={{ clipPath: "circle(150% at 50% 50%)" }}
-              exit={{ 
-                clipPath: transitionDirection === "to-systems"
-                  ? "circle(0% at 0% 50%)"
-                  : "circle(0% at 100% 50%)"
+              exit={{
+                clipPath:
+                  transitionDirection === "to-systems"
+                    ? "circle(0% at 0% 50%)"
+                    : "circle(0% at 100% 50%)",
               }}
               transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
               className="fixed inset-0 z-[100] pointer-events-none"
-              style={{ 
+              style={{
                 background: `radial-gradient(circle at center, ${targetColors.primary} 0%, ${targetColors.secondary} 100%)`,
               }}
             />
@@ -120,10 +137,14 @@ export function TransitionLink({ href, children, className }: TransitionLinkProp
             >
               <div className="text-center">
                 <p className="text-white/60 text-sm uppercase tracking-widest mb-2">
-                  {transitionDirection === "to-systems" ? "Entering" : "Returning to"}
+                  {transitionDirection === "to-systems"
+                    ? "Entering"
+                    : "Returning to"}
                 </p>
                 <h2 className="text-white text-3xl md:text-5xl font-bold">
-                  {transitionDirection === "to-systems" ? "Design System" : "Portfolio"}
+                  {transitionDirection === "to-systems"
+                    ? "UI/UX Design Showcase"
+                    : "Portfolio"}
                 </h2>
               </div>
             </motion.div>

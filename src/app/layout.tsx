@@ -8,6 +8,8 @@ import {
   barlowCondensed,
   ibmPlexSans,
   atkinsonHyperlegible,
+  instrumentSerif,
+  geist,
 } from "./fonts";
 
 export const metadata: Metadata = {
@@ -25,7 +27,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className={`${playfair.variable} ${dmSans.variable} ${barlowCondensed.variable} ${ibmPlexSans.variable} ${atkinsonHyperlegible.variable} antialiased`}
+        className={`${playfair.variable} ${dmSans.variable} ${barlowCondensed.variable} ${ibmPlexSans.variable} ${atkinsonHyperlegible.variable} ${instrumentSerif.variable} ${geist.variable} antialiased`}
       >
         <a href="#main-content" className="skip-link">
           Skip to content

@@ -8,6 +8,42 @@
 }
 
 /* ========================================
+   PORTFOLIO REDESIGN TOKENS (portfolio_main.html)
+   ======================================== */
+
+:root {
+  /* New portfolio colors */
+  --portfolio-bg: #f9f8f6;
+  --portfolio-ink: #111110;
+  --portfolio-mid: #6b6b68;
+  --portfolio-faint: #c8c7c2;
+  --portfolio-accent: #1a1a18;
+  --portfolio-rule: #e4e3de;
+
+  /* Typography */
+  --font-instrument: "Instrument Serif", Georgia, serif;
+  --font-geist: "Geist", system-ui, sans-serif;
+
+  /* Spacing */
+  --portfolio-max: 1080px;
+  --portfolio-pad: clamp(24px, 5vw, 72px);
+}
+
+/* ========================================
+   NOISE TEXTURE OVERLAY
+   ======================================== */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.4;
+}
+
+/* ========================================
    BASE TOKENS
    ======================================== */
 

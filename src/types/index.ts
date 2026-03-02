@@ -24,6 +24,7 @@ export type Project = {
   tags: string[];
   thumbnail: string;
   pullQuote?: string;
+  problemStatement?: string;
   metrics?: {
     timeline: string;
     teamSize: string;

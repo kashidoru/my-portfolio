@@ -11,6 +11,73 @@ export function About() {
   const isAdvertising = mode === "advertising";
   const isPublic = mode === "public";
   const isCorporate = mode === "corporate";
+  const isBrand = mode === "brand";
+
+  // Brand mode styling
+  if (isBrand) {
+    return (
+      <section
+        id="about"
+        className="py-16 px-6"
+        style={{ backgroundColor: "#faf7f2" }}
+      >
+        <div className="max-w-full mx-auto">
+          <div className="grid md:grid-cols-2 gap-12 items-start">
+            <div>
+              <h2
+                className="text-3xl mb-6"
+                style={{
+                  fontFamily: "var(--font-playfair)",
+                  color: "#1a1209",
+                  fontWeight: 400,
+                }}
+              >
+                About
+              </h2>
+              <p
+                className="text-sm leading-relaxed mb-6"
+                style={{ color: "#7a6a58", fontFamily: "var(--font-dm-sans)" }}
+              >
+                {personalInfo.bio}
+              </p>
+              <div
+                className="grid grid-cols-4 gap-4 pt-6 border-t"
+                style={{ borderColor: "#e5ddd4" }}
+              >
+                {personalInfo.stats.map((stat) => (
+                  <div key={stat.label}>
+                    <div
+                      className="text-2xl"
+                      style={{
+                        fontFamily: "var(--font-playfair)",
+                        color: "#1a1209",
+                        fontWeight: 400,
+                      }}
+                    >
+                      {stat.value}
+                    </div>
+                    <div
+                      className="text-[10px] uppercase tracking-wider mt-1"
+                      style={{
+                        color: "#9a8a78",
+                        fontFamily: "var(--font-dm-sans)",
+                      }}
+                    >
+                      {stat.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div
+              className="aspect-3/4"
+              style={{ backgroundColor: "#e5ddd4" }}
+            />
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   // Stats layout for advertising mode
   if (layout.aboutLayout === "stats") {

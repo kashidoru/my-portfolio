@@ -16,24 +16,37 @@ export function Work() {
   return (
     <section
       id="work"
-      className="section"
-      style={{ backgroundColor: "var(--color-bg)" }}
+      className={isBrand ? "py-16 px-6" : "section"}
+      style={{ backgroundColor: isBrand ? "#faf7f2" : "var(--color-bg)" }}
     >
-      <div className="container">
+      <div className={isBrand ? "max-w-full mx-auto" : "container"}>
         <SpringBox layoutId="workHeading" stagger="sectionHeadings">
-          <motion.h2
-            style={{
-              fontFamily: "var(--font-display)",
-              fontSize: isAdvertising ? "48px" : "32px",
-              fontWeight: "var(--font-weight-display)",
-              color: "var(--color-text)",
-              marginBottom: "48px",
-              textTransform: isAdvertising ? "uppercase" : "none",
-              letterSpacing: isAdvertising ? "-0.02em" : "0",
-            }}
-          >
-            {isBrand ? "Selected Work" : "Selected Work"}
-          </motion.h2>
+          {isBrand ? (
+            <h2
+              className="text-[11px] uppercase tracking-[0.18em] mb-12"
+              style={{
+                fontFamily: "var(--font-dm-sans)",
+                color: "#c0622f",
+                fontWeight: 600,
+              }}
+            >
+              Selected Work
+            </h2>
+          ) : (
+            <motion.h2
+              style={{
+                fontFamily: "var(--font-display)",
+                fontSize: isAdvertising ? "48px" : "32px",
+                fontWeight: "var(--font-weight-display)",
+                color: "var(--color-text)",
+                marginBottom: "48px",
+                textTransform: isAdvertising ? "uppercase" : "none",
+                letterSpacing: isAdvertising ? "-0.02em" : "0",
+              }}
+            >
+              Selected Work
+            </motion.h2>
+          )}
         </SpringBox>
 
         <ProjectGrid />

@@ -32,3 +32,16 @@ export const atkinsonHyperlegible = Atkinson_Hyperlegible({
   variable: '--font-atkinson',
   display: 'swap',
 });
+
+// New fonts for portfolio redesign
+export const instrumentSerif = Playfair_Display({
+  subsets: ['latin'],
+  variable: '--font-instrument',
+  display: 'swap',
+});
+
+export const geist = DM_Sans({
+  subsets: ['latin'],
+  variable: '--font-geist',
+  display: 'swap',
+});
