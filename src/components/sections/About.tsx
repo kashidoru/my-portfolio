@@ -9,7 +9,7 @@ import { personalInfo } from "@/data/projects";
 export function About() {
   const { config, layout, mode } = useMode();
   const isAdvertising = mode === "advertising";
-  const isPublic = mode === "public";
+  const isEcommerce = mode === "ecommerce";
   const isCorporate = mode === "corporate";
   const isBrand = mode === "brand";
 
@@ -18,62 +18,180 @@ export function About() {
     return (
       <section
         id="about"
-        className="py-16 px-6"
-        style={{ backgroundColor: "#faf7f2" }}
+        style={{
+          borderBottom: "1px solid #d8d3c8",
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          background: "#f5f2ec",
+        }}
       >
-        <div className="max-w-full mx-auto">
-          <div className="grid md:grid-cols-2 gap-12 items-start">
-            <div>
-              <h2
-                className="text-3xl mb-6"
-                style={{
-                  fontFamily: "var(--font-playfair)",
-                  color: "#1a1209",
-                  fontWeight: 400,
-                }}
-              >
-                About
-              </h2>
-              <p
-                className="text-sm leading-relaxed mb-6"
-                style={{ color: "#7a6a58", fontFamily: "var(--font-dm-sans)" }}
-              >
-                {personalInfo.bio}
-              </p>
-              <div
-                className="grid grid-cols-4 gap-4 pt-6 border-t"
-                style={{ borderColor: "#e5ddd4" }}
-              >
-                {personalInfo.stats.map((stat) => (
-                  <div key={stat.label}>
-                    <div
-                      className="text-2xl"
-                      style={{
-                        fontFamily: "var(--font-playfair)",
-                        color: "#1a1209",
-                        fontWeight: 400,
-                      }}
-                    >
-                      {stat.value}
-                    </div>
-                    <div
-                      className="text-[10px] uppercase tracking-wider mt-1"
-                      style={{
-                        color: "#9a8a78",
-                        fontFamily: "var(--font-dm-sans)",
-                      }}
-                    >
-                      {stat.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
+        <div
+          style={{
+            padding: "clamp(48px,6vw,80px) clamp(32px,5vw,64px)",
+            borderRight: "1px solid #d8d3c8",
+          }}
+        >
+          <div
+            style={{
+              fontFamily: "var(--font-dm-mono)",
+              fontSize: "10px",
+              color: "#c0622f",
+              letterSpacing: "0.18em",
+              textTransform: "uppercase",
+              marginBottom: "32px",
+              display: "flex",
+              alignItems: "center",
+              gap: "12px",
+            }}
+          >
+            About
+            <span style={{ flex: 1, height: "1px", background: "#d8d3c8" }} />
+          </div>
+
+          <h2
+            style={{
+              fontFamily: "var(--font-playfair)",
+              fontSize: "clamp(32px,4vw,48px)",
+              letterSpacing: "-0.02em",
+              lineHeight: 1.1,
+              marginBottom: "28px",
+              fontWeight: 700,
+              color: "#1a1916",
+            }}
+          >
+            I map systems
+            <br />
+            before they
+            <br />
+            <em style={{ fontStyle: "italic", color: "#c0622f" }}>exist.</em>
+          </h2>
+
+          <div>
+            <p
+              style={{
+                fontSize: "14px",
+                color: "#6b6560",
+                lineHeight: 1.85,
+                marginBottom: "18px",
+                fontWeight: 300,
+              }}
+            >
+              I am a junior systems analyst based in Koronadal City, South
+              Cotabato. I specialize in{" "}
+              <strong style={{ color: "#1a1916", fontWeight: 500 }}>
+                understanding what a system needs to do before anyone builds it
+              </strong>
+              — mapping user roles, defining access logic, documenting
+              requirements, and validating what gets delivered.
+            </p>
+            <p
+              style={{
+                fontSize: "14px",
+                color: "#6b6560",
+                lineHeight: 1.85,
+                marginBottom: "18px",
+                fontWeight: 300,
+              }}
+            >
+              I am technical enough to deploy a full-stack web application,
+              review a database schema, and explain an API to someone who has
+              never written code. I use AI tools deliberately — to accelerate
+              work I understand, not to replace judgment I am still developing.
+            </p>
+            <p
+              style={{
+                fontSize: "14px",
+                color: "#6b6560",
+                lineHeight: 1.85,
+                fontWeight: 300,
+              }}
+            >
+              I completed a government internship on a real agency system under
+              real constraints — no documentation, no codebase, just screenshots
+              and a supervisor walkthrough. I figured out what was broken and
+              built something better.
+            </p>
+          </div>
+
+          <div
+            style={{
+              marginTop: "32px",
+              padding: "20px 24px",
+              border: "1px solid #d8d3c8",
+              background: "#ede9e0",
+            }}
+          >
+            <div
+              style={{
+                fontFamily: "var(--font-dm-mono)",
+                fontSize: "10px",
+                color: "#c0622f",
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                marginBottom: "8px",
+              }}
+            >
+              Currently learning
             </div>
             <div
-              className="aspect-3/4"
-              style={{ backgroundColor: "#e5ddd4" }}
-            />
+              style={{
+                fontSize: "13px",
+                color: "#6b6560",
+                lineHeight: 1.6,
+                fontStyle: "italic",
+              }}
+            >
+              Formal systems analysis methods — Use Case modeling,
+              entity-relationship diagrams, and data flow diagrams. The sequence
+              of design decisions matters as much as the decisions themselves.
+            </div>
           </div>
+        </div>
+
+        <div
+          style={{
+            padding: "clamp(48px,6vw,80px) clamp(32px,5vw,64px)",
+            background: "#ede9e0",
+            display: "flex",
+            flexDirection: "column",
+            gap: "1px",
+          }}
+        >
+          {[
+            ["Systems analyzed & rebuilt", "2"],
+            ["User roles mapped", "7"],
+            ["Database models reviewed", "18"],
+            ["Workflow states documented", "19"],
+            ["Government system experience", "1"],
+            ["Systems deployed", "2"],
+          ].map(([label, value]) => (
+            <div
+              key={label}
+              style={{
+                background: "#f5f2ec",
+                border: "1px solid #d8d3c8",
+                padding: "18px 22px",
+                display: "flex",
+                alignItems: "baseline",
+                justifyContent: "space-between",
+              }}
+            >
+              <span style={{ fontSize: "13px", color: "#6b6560" }}>
+                {label}
+              </span>
+              <span
+                style={{
+                  fontFamily: "var(--font-playfair)",
+                  fontSize: "32px",
+                  letterSpacing: "-0.04em",
+                  color: "#1a1916",
+                  fontWeight: 700,
+                }}
+              >
+                {value}
+              </span>
+            </div>
+          ))}
         </div>
       </section>
     );

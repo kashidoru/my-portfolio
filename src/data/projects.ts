@@ -16,6 +16,19 @@ export const projects: Project[] = [
     },
   },
   {
+    id: 'gov-agency',
+    title: 'Government Agency System Redesign',
+    description: 'Rebuilt a government office system from screenshots and interviews: role boundaries, audit-ready access design, and a clean workflow baseline.',
+    tags: ['Requirements', 'Role Design', 'Next.js', 'Vercel'],
+    thumbnail: '/projects/gov-agency.jpg',
+    pullQuote: 'Built for a government office where everyone shares two roles — and the public needed access without ever creating an account.',
+    problemStatement: 'No codebase and no documentation. Only screenshots of the old system and a supervisor walkthrough of what was broken.',
+    metrics: { timeline: 'Internship project', teamSize: 'Solo', impact: 'Clearer access + safer operations' },
+    links: {
+      github: 'https://github.com/kashidoru',
+    },
+  },
+  {
     id: 'rental-system',
     title: 'Dress Rental & Reservation System',
     description: 'Automated availability calendar, sizing appointments, and billing in one system.',

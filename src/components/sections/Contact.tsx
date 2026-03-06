@@ -10,7 +10,7 @@ import { personalInfo } from "@/data/projects";
 export function Contact() {
   const { config, layout, mode } = useMode();
   const isAdvertising = mode === "advertising";
-  const isPublic = mode === "public";
+  const isEcommerce = mode === "ecommerce";
   const isBrand = mode === "brand";
 
   // Brand mode styling from page.tsx
@@ -18,65 +18,200 @@ export function Contact() {
     return (
       <section
         id="contact"
-        className="py-20 px-6"
-        style={{ backgroundColor: "#f5f0e8" }}
+        style={{
+          padding: "clamp(56px,7vw,96px) clamp(32px,5vw,64px)",
+          maxWidth: "1200px",
+          margin: "0 auto",
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: "64px",
+          alignItems: "end",
+          background: "#f5f2ec",
+        }}
       >
-        <div className="max-w-full mx-auto">
-          <div className="grid md:grid-cols-2 gap-12 items-start">
-            {/* Left: Title */}
-            <div>
-              <p
-                className="text-[11px] uppercase tracking-[0.18em] mb-4"
+        <div>
+          <h2
+            style={{
+              fontFamily: "var(--font-playfair)",
+              fontSize: "clamp(36px,5vw,60px)",
+              letterSpacing: "-0.03em",
+              lineHeight: 1.05,
+              marginBottom: "20px",
+              fontWeight: 700,
+              color: "#1a1916",
+            }}
+          >
+            Let&apos;s define
+            <br />
+            what gets
+            <br />
+            <em style={{ fontStyle: "italic", color: "#c0622f" }}>built.</em>
+          </h2>
+          <p
+            style={{
+              fontSize: "14px",
+              color: "#6b6560",
+              lineHeight: 1.7,
+              marginBottom: "32px",
+              maxWidth: "380px",
+              fontWeight: 300,
+            }}
+          >
+            Available for junior systems analyst and IT business analyst roles.
+            I respond within 48 hours. Based in Koronadal City — open to remote.
+          </p>
+          <a
+            href="mailto:Jadelawrencea@gmail.com"
+            style={{
+              fontFamily: "var(--font-playfair)",
+              fontSize: "20px",
+              color: "#1a1916",
+              textDecoration: "none",
+              display: "block",
+              marginBottom: "20px",
+            }}
+          >
+            Jadelawrencea@gmail.com
+          </a>
+          <div style={{ display: "flex", gap: "20px" }}>
+            {[
+              { label: "GitHub", href: "https://github.com/kashidoru" },
+              { label: "LinkedIn", href: "#" },
+              { label: "System Demo", href: "/systems" },
+            ].map((l) => (
+              <a
+                key={l.label}
+                href={l.href}
                 style={{
-                  color: "#9a8a78",
-                  fontFamily: "var(--font-dm-sans)",
+                  fontSize: "12px",
+                  color: "#6b6560",
+                  textDecoration: "none",
+                  letterSpacing: "0.06em",
+                  textTransform: "uppercase",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "5px",
                 }}
               >
-                Get in touch
-              </p>
-              <h2
-                className="text-5xl leading-tight"
-                style={{
-                  fontFamily: "var(--font-playfair)",
-                  color: "#1a1209",
-                  fontWeight: 400,
-                }}
-              >
-                Let&apos;s talk
-              </h2>
-            </div>
+                {l.label}{" "}
+                <span style={{ fontSize: "10px" }} aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
 
-            {/* Right: Email + CTA */}
-            <div className="pt-2">
-              <a
-                href={`mailto:${personalInfo.email}`}
-                className="text-3xl md:text-4xl block mb-8 hover:opacity-70 transition-opacity"
-                style={{
-                  fontFamily: "var(--font-playfair)",
-                  color: "#c0622f",
-                  fontWeight: 400,
-                }}
-              >
-                {personalInfo.email}
-              </a>
-              <a
-                href={`mailto:${personalInfo.email}`}
-                className="inline-block px-8 py-3.5 text-white text-sm uppercase tracking-wide font-semibold"
-                style={{ backgroundColor: "#c0622f" }}
-              >
-                Send an email
-              </a>
-              <p
-                className="mt-6 text-sm leading-relaxed max-w-md"
-                style={{
-                  color: "#7a6a58",
-                  fontFamily: "var(--font-dm-sans)",
-                }}
-              >
-                Open for junior full-stack developer roles. Reach out to discuss
-                web systems, database design, or mobile development.
-              </p>
+        <div style={{ textAlign: "right" }}>
+          <div
+            style={{
+              border: "1px solid #d8d3c8",
+              padding: "28px 30px",
+              background: "#ede9e0",
+              display: "inline-block",
+              textAlign: "left",
+            }}
+          >
+            <div
+              style={{
+                fontFamily: "var(--font-dm-mono)",
+                fontSize: "10px",
+                color: "#b5b0a8",
+                letterSpacing: "0.12em",
+                textTransform: "uppercase",
+                marginBottom: "8px",
+              }}
+            >
+              Resume
             </div>
+            <div
+              style={{
+                fontFamily: "var(--font-playfair)",
+                fontSize: "17px",
+                color: "#1a1916",
+                marginBottom: "3px",
+                fontWeight: 700,
+              }}
+            >
+              Jade Lawrence S. Arcenal
+            </div>
+            <div
+              style={{
+                fontSize: "12px",
+                color: "#6b6560",
+                marginBottom: "16px",
+              }}
+            >
+              Junior Systems Analyst · Koronadal City, PH
+            </div>
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "5px",
+                marginBottom: "20px",
+              }}
+            >
+              {["Requirements", "Flow Design", "Next.js", "Figma"].map((t) => (
+                <span
+                  key={t}
+                  style={{
+                    fontFamily: "var(--font-dm-mono)",
+                    fontSize: "10px",
+                    padding: "3px 9px",
+                    border: "1px solid #d8d3c8",
+                    color: "#6b6560",
+                  }}
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+            <a
+              href="#"
+              style={{
+                width: "100%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "8px",
+                padding: "11px 0",
+                background: "#1a1916",
+                color: "#f5f2ec",
+                fontFamily: "var(--font-dm-sans)",
+                fontSize: "11px",
+                fontWeight: 500,
+                letterSpacing: "0.1em",
+                textTransform: "uppercase",
+                textDecoration: "none",
+                cursor: "pointer",
+                border: "none",
+              }}
+            >
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 14 14"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+              >
+                <path d="M7 1v8M4 6l3 3 3-3M2 11h10" />
+              </svg>
+              Download PDF
+            </a>
+          </div>
+          <div
+            style={{
+              fontSize: "11px",
+              color: "#b5b0a8",
+              textAlign: "right",
+              marginTop: "10px",
+              fontFamily: "var(--font-dm-mono)",
+              letterSpacing: "0.04em",
+            }}
+          >
+            Updated March 2026
           </div>
         </div>
       </section>
@@ -178,7 +313,7 @@ export function Contact() {
                     padding: "12px 16px",
                     fontFamily: "var(--font-ui)",
                     fontSize: "var(--font-size-body)",
-                    border: `2px solid ${isPublic ? "var(--color-text-muted)" : "var(--color-surface)"}`,
+                    border: `2px solid ${isEcommerce ? "var(--color-text-muted)" : "var(--color-surface)"}`,
                     borderRadius: "var(--radius-button)",
                     backgroundColor: "var(--color-bg)",
                     color: "var(--color-text)",
@@ -209,7 +344,7 @@ export function Contact() {
                     padding: "12px 16px",
                     fontFamily: "var(--font-ui)",
                     fontSize: "var(--font-size-body)",
-                    border: `2px solid ${isPublic ? "var(--color-text-muted)" : "var(--color-surface)"}`,
+                    border: `2px solid ${isEcommerce ? "var(--color-text-muted)" : "var(--color-surface)"}`,
                     borderRadius: "var(--radius-button)",
                     backgroundColor: "var(--color-bg)",
                     color: "var(--color-text)",
@@ -240,7 +375,7 @@ export function Contact() {
                     padding: "12px 16px",
                     fontFamily: "var(--font-ui)",
                     fontSize: "var(--font-size-body)",
-                    border: `2px solid ${isPublic ? "var(--color-text-muted)" : "var(--color-surface)"}`,
+                    border: `2px solid ${isEcommerce ? "var(--color-text-muted)" : "var(--color-surface)"}`,
                     borderRadius: "var(--radius-button)",
                     backgroundColor: "var(--color-bg)",
                     color: "var(--color-text)",

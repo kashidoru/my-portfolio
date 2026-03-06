@@ -3,10 +3,10 @@
 import { useMode } from "@/context/ModeContext";
 import { Mode } from "@/types";
 
-const modes: Mode[] = ["brand", "advertising", "corporate", "public"];
+const modes: Mode[] = ["brand", "advertising", "corporate", "ecommerce"];
 
 export function ModeSwitcher() {
-  const { mode, setMode } = useMode();
+  const { mode, setModeWithTransition } = useMode();
 
   return (
     <div
@@ -24,7 +24,9 @@ export function ModeSwitcher() {
         return (
           <button
             key={m}
-            onClick={() => setMode(m)}
+            data-mode-btn
+            data-mode={m}
+            onClick={() => setModeWithTransition(m)}
             className="px-3 py-1.5 text-sm font-medium transition-all"
             style={{
               backgroundColor: isActive

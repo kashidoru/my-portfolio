@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { ModeProvider } from "@/context/ModeContext";
-import { SplashTransition } from "@/components/motion/SplashTransition";
+import { PageTransitionProvider } from "@/components/motion/PageTransitionProvider";
 import {
   playfair,
   dmSans,
@@ -13,9 +13,9 @@ import {
 } from "./fonts";
 
 export const metadata: Metadata = {
-  title: "Jade Lawrence S. Arcenal — Junior Full-Stack Developer",
+  title: "Jade Lawrence S. Arcenal — Junior Systems Analyst",
   description:
-    "Full-stack developer building web and mobile systems with Next.js, Prisma, and MySQL. Featured project: Enterprise-grade library management system with React Native mobile app.",
+    "Junior systems analyst bridging stakeholders and developers through requirements, DFDs, access matrices, and workflow design.",
 };
 
 export default function RootLayout({
@@ -33,7 +33,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <ModeProvider>
-          <SplashTransition>{children}</SplashTransition>
+          <PageTransitionProvider>{children}</PageTransitionProvider>
         </ModeProvider>
       </body>
     </html>

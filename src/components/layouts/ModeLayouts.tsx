@@ -1,6 +1,8 @@
 "use client";
 
 import { ReactNode } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { useMode } from "@/context/ModeContext";
 import { SpringBox } from "@/components/motion/SpringBox";
@@ -8,85 +10,239 @@ import { Wordmark } from "@/components/nav/Wordmark";
 import { NavLinks } from "@/components/nav/NavLinks";
 import { ModeSwitcher } from "@/components/nav/ModeSwitcher";
 import { TechnicalProfileSidebar } from "@/components/corporate/TechnicalProof";
+import { StorefrontLayout } from "@/components/ecommerce/StorefrontLayout";
 import { Mode } from "@/types";
 
 interface LayoutProps {
-  children: ReactNode;
+  children?: ReactNode;
 }
 
 // 1. BRAND MODE - Editorial Magazine Layout
 // Minimal navigation, asymmetric hero, art-directed feel
 export function BrandLayout({ children }: LayoutProps) {
-  const { config, mode, setMode } = useMode();
+  const { config, mode, setModeWithTransition } = useMode();
+
+  const handleLinkHover = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    hoverColor: string,
+  ) => {
+    e.currentTarget.style.color = hoverColor;
+  };
+
+  const handleLinkLeave = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    baseColor: string,
+  ) => {
+    e.currentTarget.style.color = baseColor;
+  };
 
   const modeOptions: { id: Mode; label: string }[] = [
     { id: "brand", label: "BRAND" },
     { id: "advertising", label: "ADVERTISING" },
     { id: "corporate", label: "CORPORATE" },
-    { id: "public", label: "PUBLIC" },
+    { id: "ecommerce", label: "E-COMMERCE" },
   ];
 
   return (
     <div
-      className="min-h-screen pb-20"
+      className="min-h-screen"
       style={{
-        backgroundColor: "#faf7f2",
+        backgroundColor: "#f5f2ec",
         fontFamily: "var(--font-dm-sans)",
       }}
     >
-      {/* Mode switcher - Brand style: minimal dots with labels */}
-      <div className="fixed top-4 right-4 z-50 flex items-center gap-4 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full border border-[#e5ddd4]">
-        {modeOptions.map((m) => (
-          <button
-            key={m.id}
-            onClick={() => setMode(m.id)}
-            className={`flex items-center gap-1.5 text-[10px] uppercase tracking-[0.1em] font-medium transition-all ${
-              mode === m.id
-                ? "text-[#c0622f]"
-                : "text-[#7a6a58] hover:text-[#c0622f]"
-            }`}
+      <div
+        style={{
+          background: "#1a1916",
+          height: "36px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          padding: "0 clamp(24px,5vw,64px)",
+        }}
+      >
+        <a
+          href="/"
+          style={{
+            fontFamily: "var(--font-dm-mono)",
+            fontSize: "10px",
+            color: "#8b8178",
+            letterSpacing: "0.08em",
+            textDecoration: "none",
+            display: "flex",
+            alignItems: "center",
+            gap: "6px",
+            transition: "color 0.2s ease",
+          }}
+          onMouseEnter={(e) => (e.currentTarget.style.color = "#c0622f")}
+          onMouseLeave={(e) => (e.currentTarget.style.color = "#8b8178")}
+        >
+          ← Back to main portfolio
+        </a>
+        <div
+          style={{
+            display: "flex",
+            gap: "4px",
+            padding: "2px",
+            background: "#0f0f0e",
+            borderRadius: "4px",
+          }}
+        >
+          {modeOptions.map((m) => {
+            const active = mode === m.id;
+            return (
+              <button
+                key={m.id}
+                data-mode-btn
+                data-mode={m.id}
+                onClick={() => setModeWithTransition(m.id)}
+                style={{
+                  padding: "5px 14px",
+                  fontSize: "10px",
+                  fontWeight: 600,
+                  fontFamily: "var(--font-dm-sans)",
+                  cursor: "pointer",
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                  border: "none",
+                  borderRadius: "3px",
+                  background: active ? "#c0622f" : "transparent",
+                  color: active ? "#ffffff" : "#8b8178",
+                  transition: "all 0.2s ease",
+                }}
+                onMouseEnter={(e) => {
+                  if (!active) e.currentTarget.style.color = "#c0622f";
+                }}
+                onMouseLeave={(e) => {
+                  if (!active) e.currentTarget.style.color = "#8b8178";
+                }}
+              >
+                {m.label === "E-COMMERCE" ? "E-commerce" : m.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div
+        style={{
+          position: "sticky",
+          top: 0,
+          zIndex: 50,
+          background: "rgba(245,242,236,0.92)",
+          backdropFilter: "blur(16px)",
+          borderBottom: "1px solid #d8d3c8",
+        }}
+      >
+        <div
+          style={{
+            maxWidth: "1600px",
+            margin: "0 auto",
+            padding: "0 clamp(24px,5vw,64px)",
+            height: "60px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <div
+            style={{
+              fontFamily: "var(--font-playfair)",
+              fontSize: "18px",
+              color: "#1a1916",
+              letterSpacing: "-0.01em",
+            }}
           >
-            <span
-              className={`w-1.5 h-1.5 rounded-full ${
-                mode === m.id ? "bg-[#c0622f]" : "bg-[#c8bfb3]"
-              }`}
-            />
-            {m.label}
-          </button>
-        ))}
+            Jade Lawrence S. Arcenal
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: "36px" }}>
+            {[
+              { href: "#work", label: "Work" },
+              { href: "#decisions", label: "Decisions" },
+              { href: "#about", label: "About" },
+              { href: "#contact", label: "Contact" },
+            ].map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                onMouseEnter={(e) => handleLinkHover(e, "#1a1916")}
+                onMouseLeave={(e) => handleLinkLeave(e, "#6b6560")}
+                style={{
+                  fontSize: "12px",
+                  fontWeight: 400,
+                  color: "#6b6560",
+                  textDecoration: "none",
+                  letterSpacing: "0.06em",
+                  textTransform: "uppercase",
+                  transition: "color 0.15s",
+                }}
+              >
+                {l.label}
+              </a>
+            ))}
+            <a
+              href="/systems"
+              onMouseEnter={(e) => handleLinkHover(e, "#1a1916")}
+              onMouseLeave={(e) => handleLinkLeave(e, "#c0622f")}
+              style={{
+                fontSize: "12px",
+                fontWeight: 500,
+                color: "#c0622f",
+                textDecoration: "none",
+                letterSpacing: "0.06em",
+                textTransform: "uppercase",
+                display: "flex",
+                alignItems: "center",
+                gap: "6px",
+              }}
+            >
+              System Demo <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
       </div>
 
       {/* Main content */}
       <main id="main-content">{children}</main>
 
-      {/* Fixed bottom navigation - wireframe spec: 56px height, border-top */}
-      <motion.nav
-        layout
-        className="fixed bottom-0 left-0 right-0 z-50 h-14 flex items-center justify-center gap-12"
+      <footer
         style={{
-          backgroundColor: "#faf7f2",
-          borderTop: "1px solid #e5ddd4",
+          borderTop: "1px solid #d8d3c8",
+          padding: "22px clamp(32px,5vw,64px)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
         }}
       >
-        {["Work", "About", "Contact", "View System Demo →"].map((link, i) => (
-          <a
-            key={link}
-            href={
-              i === 0
-                ? "#work"
-                : i === 1
-                  ? "#about"
-                  : i === 2
-                    ? "#contact"
-                    : "/systems"
-            }
-            className="text-xs uppercase tracking-[0.12em] text-[#7a6a58] font-medium hover:text-[#c0622f] transition-colors"
-            style={{ fontFamily: "var(--font-dm-sans)" }}
-          >
-            {link}
-          </a>
-        ))}
-      </motion.nav>
+        <span
+          style={{
+            fontFamily: "var(--font-dm-mono)",
+            fontSize: "11px",
+            color: "#b5b0a8",
+            letterSpacing: "0.04em",
+          }}
+        >
+          © 2025 Jade Lawrence S. Arcenal · Junior Systems Analyst
+        </span>
+        <a
+          href="/systems"
+          onMouseEnter={(e) => handleLinkHover(e, "#1a1916")}
+          onMouseLeave={(e) => handleLinkLeave(e, "#6b6560")}
+          style={{
+            fontSize: "11px",
+            color: "#6b6560",
+            textDecoration: "none",
+            letterSpacing: "0.06em",
+            textTransform: "uppercase",
+            display: "flex",
+            alignItems: "center",
+            gap: "5px",
+            transition: "color 0.15s",
+          }}
+        >
+          View System Demo <span aria-hidden="true">→</span>
+        </a>
+      </footer>
     </div>
   );
 }
@@ -94,101 +250,246 @@ export function BrandLayout({ children }: LayoutProps) {
 // 2. ADVERTISING MODE - Campaign/Theatrical Layout
 // Bold top navigation with live counter, dramatic sections
 export function AdvertisingLayout({ children }: LayoutProps) {
-  const { config, mode, setMode } = useMode();
+  const { config, mode, setModeWithTransition } = useMode();
   const projectsShipped = 2; // Real count from systems
 
   const modeOptions: { id: Mode; label: string }[] = [
     { id: "brand", label: "BRAND" },
     { id: "advertising", label: "ADVERTISING" },
     { id: "corporate", label: "CORPORATE" },
-    { id: "public", label: "PUBLIC" },
+    { id: "ecommerce", label: "E-COMMERCE" },
   ];
 
   return (
     <div
-      className="min-h-screen pt-16"
+      className="min-h-screen"
       style={{
         backgroundColor: "#000000",
         fontFamily: "var(--font-barlow)",
       }}
     >
-      {/* Bold top nav - wireframe: 48px height, black bg, red-orange accent */}
-      <motion.header
-        layout
-        className="fixed top-0 left-0 right-0 z-50 h-12 px-10 flex items-center justify-between"
+      {/* TOPBAR (v2) - Improved */}
+      <div
+        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between"
         style={{
-          backgroundColor: "#111111",
-          borderBottom: "1px solid #222222",
+          height: "52px",
+          background: "#0a0a09",
+          borderBottom: "1px solid #252522",
+          padding: "0 clamp(20px,4vw,56px)",
         }}
       >
-        {/* Logo */}
-        <span className="font-barlow text-base font-black tracking-wide uppercase text-white">
-          JLA
-        </span>
+        <a
+          href="/"
+          style={{
+            fontFamily: "var(--font-barlow-semi)",
+            fontSize: "11px",
+            letterSpacing: "0.08em",
+            color: "#757572",
+            textDecoration: "none",
+            display: "flex",
+            alignItems: "center",
+            gap: "6px",
+            transition: "color 0.2s ease",
+          }}
+          onMouseEnter={(e) => (e.currentTarget.style.color = "#f5f4f0")}
+          onMouseLeave={(e) => (e.currentTarget.style.color = "#757572")}
+        >
+          ← Back to main portfolio
+        </a>
 
-        {/* Mode switcher - Advertising style: bold, uppercase, colored active state */}
-        <div className="flex items-center gap-6">
+        <div
+          className="flex items-center"
+          style={{
+            gap: "3px",
+            padding: "3px",
+            background: "#141412",
+            borderRadius: "6px",
+            border: "1px solid #252522",
+          }}
+        >
           {modeOptions.map((m) => (
             <button
               key={m.id}
-              onClick={() => setMode(m.id)}
-              className={`text-[11px] uppercase tracking-[0.15em] font-black transition-colors ${
-                mode === m.id
-                  ? "text-[#ff3a00]"
-                  : "text-[#555555] hover:text-white"
-              }`}
+              data-mode-btn
+              data-mode={m.id}
+              onClick={() => setModeWithTransition(m.id)}
+              className="uppercase"
+              style={{
+                fontFamily: "var(--font-barlow-semi)",
+                fontSize: "10px",
+                fontWeight: 600,
+                letterSpacing: "0.1em",
+                color: mode === m.id ? "#ffffff" : "#757572",
+                background: mode === m.id ? "#e8450a" : "transparent",
+                border: "none",
+                padding: "7px 14px",
+                cursor: "pointer",
+                borderRadius: "4px",
+                transition: "all 0.2s ease",
+              }}
+              onMouseEnter={(e) => {
+                if (mode !== m.id) e.currentTarget.style.color = "#f5f4f0";
+              }}
+              onMouseLeave={(e) => {
+                if (mode !== m.id) e.currentTarget.style.color = "#757572";
+              }}
             >
-              {mode === m.id && (
-                <span className="inline-block w-1 h-1 bg-[#ff3a00] rounded-full mr-1.5" />
-              )}
               {m.label}
             </button>
           ))}
         </div>
+      </div>
 
-        {/* Live counter - wireframe: red-orange color, real number */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="hidden md:flex items-center gap-2"
+      {/* NAV (v2) */}
+      <div
+        className="fixed left-0 right-0 z-40 flex items-center justify-between"
+        style={{
+          top: "44px",
+          height: "52px",
+          background: "rgba(8,8,7,0.95)",
+          backdropFilter: "blur(12px)",
+          borderBottom: "1px solid #1e1e1c",
+          padding: "0 clamp(20px,4vw,56px)",
+        }}
+      >
+        <div
+          style={{
+            fontFamily: "var(--font-barlow-cond)",
+            fontSize: "22px",
+            fontWeight: 800,
+            letterSpacing: "0.06em",
+            color: "#f5f4f0",
+            textTransform: "uppercase",
+          }}
         >
-          <span className="text-xs tracking-wide text-[#ff3a00] font-bold">
-            ⚡ {projectsShipped} systems shipped this year
-          </span>
-        </motion.div>
-      </motion.header>
+          JL<span style={{ color: "#e8450a" }}>A</span>
+        </div>
 
-      {/* Main content */}
-      <main id="main-content">{children}</main>
-
-      {/* Shipped Ticker - wireframe: horizontal scroll, projects and dates */}
-      <div className="border-y border-[#1a1a1a] py-3 overflow-hidden bg-[#0a0a0a]">
-        <div className="flex gap-10 text-[11px] font-bold uppercase tracking-wide text-[#444] whitespace-nowrap animate-marquee">
-          <span>KCMI LIBRARY SYSTEM</span>
-          <span className="text-[#ff3a00]">●</span>
-          <span>DEPLOYED 2024</span>
-          <span className="text-[#ff3a00]">●</span>
-          <span>NEXT.JS + PRISMA + MYSQL</span>
-          <span className="text-[#ff3a00]">●</span>
-          <span>DRESS RENTAL PLATFORM</span>
-          <span className="text-[#ff3a00]">●</span>
-          <span>IN PROGRESS 2025</span>
-          <span className="text-[#ff3a00]">●</span>
-          <span>POSTGRESQL + SUPABASE</span>
-          <span className="text-[#ff3a00]">●</span>
+        <div className="flex items-center" style={{ gap: "28px" }}>
+          <a
+            href="#works"
+            style={{
+              fontFamily: "var(--font-barlow-semi)",
+              fontSize: "12px",
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: "#555552",
+              textDecoration: "none",
+              transition: "color 0.2s ease",
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "#f5f4f0")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "#555552")}
+          >
+            Work
+          </a>
+          <a
+            href="#who"
+            style={{
+              fontFamily: "var(--font-barlow-semi)",
+              fontSize: "12px",
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: "#555552",
+              textDecoration: "none",
+              transition: "color 0.2s ease",
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "#f5f4f0")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "#555552")}
+          >
+            About
+          </a>
+          <a
+            href="#hire"
+            style={{
+              fontFamily: "var(--font-barlow-semi)",
+              fontSize: "12px",
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: "#555552",
+              textDecoration: "none",
+              transition: "color 0.2s ease",
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "#f5f4f0")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "#555552")}
+          >
+            Contact
+          </a>
+          <a
+            href="https://github.com/kashidoru"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              fontFamily: "var(--font-barlow-semi)",
+              fontSize: "12px",
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: "#555552",
+              textDecoration: "none",
+              transition: "color 0.2s ease",
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "#f5f4f0")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "#555552")}
+          >
+            GitHub ↗
+          </a>
+          <a
+            href="#hire"
+            style={{
+              fontFamily: "var(--font-barlow-semi)",
+              fontSize: "12px",
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              background: "#e8450a",
+              color: "#080807",
+              padding: "6px 16px",
+              fontWeight: 600,
+              textDecoration: "none",
+              transition: "background 0.2s ease",
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.background = "#ff5a1a")}
+            onMouseLeave={(e) => (e.currentTarget.style.background = "#e8450a")}
+          >
+            Open to Work
+          </a>
         </div>
       </div>
 
-      {/* Pinned CTA - wireframe: fixed bottom-right, red-orange bg */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="fixed bottom-6 right-6 z-40 px-6 py-3.5 bg-[#ff3a00] text-white text-xs uppercase tracking-wide font-black flex items-center gap-2.5"
-        style={{ fontFamily: "var(--font-barlow)" }}
+      {/* Main content */}
+      <main id="main-content" style={{ paddingTop: "96px" }}>
+        {children}
+      </main>
+
+      {/* PINNED CTA (v2) */}
+      <a
+        href="#hire"
+        className="fixed bottom-6 right-6 z-50"
+        style={{
+          background: "#e8450a",
+          color: "#080807",
+          fontFamily: "var(--font-barlow-cond)",
+          fontSize: "13px",
+          fontWeight: 800,
+          letterSpacing: "0.12em",
+          textTransform: "uppercase",
+          padding: "10px 18px",
+          display: "flex",
+          alignItems: "center",
+          gap: "8px",
+          textDecoration: "none",
+          boxShadow: "0 4px 24px rgba(232,69,10,0.35)",
+        }}
       >
-        <span className="w-2 h-2 bg-white rounded-full animate-pulse" />
-        Open to work — junior full-stack
-      </motion.div>
+        <span
+          aria-hidden="true"
+          style={{
+            width: "8px",
+            height: "8px",
+            borderRadius: "999px",
+            background: "#080807",
+          }}
+        />
+        Open to Work — Junior Systems Analyst
+      </a>
     </div>
   );
 }
@@ -196,234 +497,331 @@ export function AdvertisingLayout({ children }: LayoutProps) {
 // 3. CORPORATE MODE - Dashboard/Structured Layout
 // Sidebar navigation, contained width, grid-based
 export function CorporateLayout({ children }: LayoutProps) {
-  const { config, showMetrics, setShowMetrics, mode, setMode } = useMode();
+  const { config, showMetrics, setShowMetrics, mode, setModeWithTransition } =
+    useMode();
+  const pathname = usePathname();
+
+  const sidebarWidthPx = 252;
 
   const modeOptions: { id: Mode; label: string }[] = [
     { id: "brand", label: "Brand" },
     { id: "advertising", label: "Advertising" },
     { id: "corporate", label: "Corporate" },
-    { id: "public", label: "Public" },
+    { id: "ecommerce", label: "E-commerce" },
   ];
 
   return (
     <div
       className="min-h-screen flex flex-col"
       style={{
-        backgroundColor: "#f0f2f5",
+        backgroundColor: "#f1f5f9",
         fontFamily: "var(--font-ibm-plex)",
       }}
     >
-      {/* Top bar - wireframe: 52px height, white bg, GitHub button */}
-      <motion.header
-        layout
-        className="h-[52px] bg-white border-b border-[#e2e8f0] flex items-center px-6 gap-6 z-50"
-      >
-        <span className="text-sm font-semibold tracking-wide text-[#1a1a2e]">
-          Jade Lawrence S. Arcenal
-        </span>
+      <header className="h-[52px] bg-white border-b border-[#e2e8f0] flex items-center px-5 gap-4 z-50">
+        <a
+          href="/"
+          className="text-[12px] font-medium text-[#64748b] no-underline flex items-center gap-1.5 transition-colors"
+          onMouseEnter={(e) => (e.currentTarget.style.color = "#0f172a")}
+          onMouseLeave={(e) => (e.currentTarget.style.color = "#64748b")}
+        >
+          ← Back to main portfolio
+        </a>
         <div className="w-px h-5 bg-[#e2e8f0]" />
-        <span className="text-xs text-[#94a3b8]">Portfolio · Systems View</span>
+        <span className="text-[13px] text-[#94a3b8] flex-1">
+          Portfolio · <span className="text-[#475569]">Systems View</span>
+        </span>
 
-        {/* Mode switcher - Corporate style: pill buttons, subtle */}
-        <div className="ml-auto flex items-center gap-1 bg-[#f1f5f9] rounded-md p-1">
-          {modeOptions.map((m) => (
-            <button
-              key={m.id}
-              onClick={() => setMode(m.id)}
-              className={`px-3 py-1 text-[11px] font-semibold tracking-wide rounded transition-all ${
-                mode === m.id
-                  ? "bg-white text-[#1d4ed8] shadow-sm"
-                  : "text-[#64748b] hover:text-[#1a1a2e]"
-              }`}
-            >
-              {m.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="flex gap-3 ml-4">
-          <a
-            href="https://github.com/kashidoru"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-3.5 py-1.5 border border-[#e2e8f0] bg-white text-xs font-semibold tracking-wide flex items-center gap-1.5 text-[#1a1a2e] hover:bg-[#f8fafc] transition-colors"
-          >
-            ⌥ github.com/kashidoru
-          </a>
-          <button className="px-3.5 py-1.5 bg-[#1d4ed8] text-white text-xs font-semibold tracking-wide hover:bg-[#1e40af] transition-colors">
-            Contact me
-          </button>
-        </div>
-      </motion.header>
-
-      <div className="flex flex-1">
-        {/* Sidebar - wireframe: 260px, dark bg */}
-        <motion.aside
-          layout
-          className="hidden lg:block w-64 flex-shrink-0"
+        <div
+          className="flex items-center mr-4"
           style={{
-            backgroundColor: "#1e2532",
+            position: "relative",
+            background: "#f8fafc",
+            border: "1px solid #e2e8f0",
+            borderRadius: "999px",
+            padding: "3px",
+            gap: "2px",
           }}
         >
-          <div className="p-5">
-            {/* Sidebar nav label */}
-            <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#4a5568] mb-2.5 px-1">
-              Navigation
-            </p>
-
-            <nav className="space-y-0.5 mb-6">
-              {[
-                "Overview",
-                "Projects",
-                "Architecture",
-                "API Reference",
-                "Database Schema",
-                "About",
-                "Contact",
-              ].map((item, i) => (
-                <a
-                  key={item}
-                  href={
-                    i === 0
-                      ? "#"
-                      : i === 1
-                        ? "#work"
-                        : i === 2
-                          ? "#architecture"
-                          : i === 3
-                            ? "#api"
-                            : i === 4
-                              ? "#database"
-                              : i === 5
-                                ? "#about"
-                                : "#contact"
-                  }
-                  className={`flex items-center gap-2.5 px-2.5 py-2 text-xs font-medium rounded cursor-pointer ${
-                    i === 0
-                      ? "bg-[rgba(29,78,216,0.2)] text-[#93c5fd]"
-                      : "text-[#94a3b8] hover:bg-white/5 hover:text-[#cbd5e1]"
-                  }`}
-                >
-                  <span className="text-sm w-4">
-                    {i === 0 ? "◈" : i === 5 || i === 6 ? "◈" : "◻"}
-                  </span>
-                  {item}
-                </a>
-              ))}
-            </nav>
-
-            {/* Tech Profile - wireframe: visible without scrolling */}
-            <TechnicalProfileSidebar />
-
-            {/* Metrics toggle */}
-            <div className="mt-6 pt-4 border-t border-[#4a5568]">
+          {modeOptions.map((m) => {
+            const active = mode === m.id;
+            return (
               <button
-                onClick={() => setShowMetrics(!showMetrics)}
-                className="w-full text-left px-3 py-2 rounded text-xs transition-colors text-[#94a3b8] hover:text-white"
+                key={m.id}
+                data-mode-btn
+                data-mode={m.id}
+                onClick={() => setModeWithTransition(m.id)}
+                className="text-[12px] font-semibold px-4 py-2 rounded-full transition-all"
                 style={{
-                  backgroundColor: showMetrics
-                    ? "rgba(29,78,216,0.2)"
-                    : "transparent",
-                  color: showMetrics ? "#93c5fd" : "#94a3b8",
+                  fontFamily: "var(--font-ibm-plex)",
+                  background: active ? "#2563eb" : "transparent",
+                  color: active ? "#ffffff" : "#64748b",
+                  border: "none",
+                  position: "relative",
+                  zIndex: 1,
+                  boxShadow: active
+                    ? "0 1px 2px rgba(37, 99, 235, 0.3)"
+                    : "none",
+                }}
+                onMouseEnter={(e) => {
+                  if (active) return;
+                  e.currentTarget.style.color = "#0f172a";
+                  e.currentTarget.style.background = "#e2e8f0";
+                }}
+                onMouseLeave={(e) => {
+                  if (active) return;
+                  e.currentTarget.style.color = "#64748b";
+                  e.currentTarget.style.background = "transparent";
                 }}
               >
-                {showMetrics ? "Hide metrics" : "View metrics"}
+                {m.label}
               </button>
+            );
+          })}
+        </div>
+
+        <a
+          href="https://github.com/kashidoru"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[12px] text-[#475569] no-underline flex items-center gap-1.5 px-2.5 py-1.5 border border-[#e2e8f0] rounded transition-all whitespace-nowrap"
+          onMouseEnter={(e) => {
+            e.currentTarget.style.color = "#0f172a";
+            e.currentTarget.style.borderColor = "#475569";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.color = "#475569";
+            e.currentTarget.style.borderColor = "#e2e8f0";
+          }}
+        >
+          ⌥ github.com/kashidoru
+        </a>
+        <Link
+          href="/systems/corporate/contact"
+          prefetch
+          className="text-[12px] font-semibold text-white no-underline px-4 py-1.5 rounded"
+          style={{ background: "#2563eb" }}
+          onMouseEnter={(e) => (e.currentTarget.style.background = "#1d4ed8")}
+          onMouseLeave={(e) => (e.currentTarget.style.background = "#2563eb")}
+        >
+          Contact me
+        </Link>
+      </header>
+
+      <div className="flex flex-1" style={{ paddingTop: "0" }}>
+        {/* Sidebar - wireframe: 260px, dark bg */}
+        <aside
+          className="hidden lg:block shrink-0"
+          style={{
+            backgroundColor: "#0f172a",
+            position: "fixed",
+            top: "52px",
+            left: 0,
+            bottom: 0,
+            width: `${sidebarWidthPx}px`,
+            borderRight: "1px solid #1e293b",
+            overflowY: "hidden",
+          }}
+        >
+          <div
+            className="pt-3"
+            style={{
+              height: "100%",
+              display: "flex",
+              flexDirection: "column",
+            }}
+          >
+            {/* Sidebar Header with Logo */}
+            <div className="px-4 pb-2 mb-1">
+              <div className="text-[15px] font-semibold text-white leading-tight mb-1">
+                Jade Lawrence
+              </div>
+              <div className="text-[15px] font-semibold text-white leading-tight mb-1">
+                S.{" "}
+                <span className="text-[#93c5fd] italic font-serif">
+                  Arcenal
+                </span>
+              </div>
+              <div className="text-[10px] font-medium tracking-[0.12em] uppercase text-[#64748b]">
+                Junior Systems Analyst
+              </div>
+            </div>
+
+            <div
+              style={{
+                height: "1px",
+                background: "#1e293b",
+                margin: "8px 12px",
+              }}
+            />
+
+            {/* Portfolio Modules */}
+            <div className="px-3 pb-2">
+              <div
+                style={{
+                  fontSize: "10px",
+                  fontWeight: 600,
+                  letterSpacing: "0.1em",
+                  textTransform: "uppercase",
+                  color: "#475569",
+                  padding: "0 8px",
+                  marginBottom: "6px",
+                }}
+              >
+                Portfolio Modules
+              </div>
+
+              {[
+                {
+                  label: "Overview",
+                  href: "/systems/corporate",
+                  icon: "◈",
+                },
+                {
+                  label: "Projects",
+                  href: "/systems/corporate/projects",
+                  icon: "◻",
+                },
+                {
+                  label: "Governance Toolkit",
+                  href: "/systems/corporate/governance",
+                  icon: "◆",
+                },
+                {
+                  label: "Architecture",
+                  href: "/systems/corporate/architecture",
+                  icon: "◇",
+                },
+                {
+                  label: "API & Database",
+                  href: "/systems/corporate/api-database",
+                  icon: "⌘",
+                },
+              ].map((item) => {
+                const active = pathname === item.href;
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    prefetch
+                    className="flex items-center gap-2 px-2.5 py-1.5 rounded text-[13px] no-underline transition-all"
+                    style={{
+                      color: active ? "#ffffff" : "#94a3b8",
+                      background: active ? "#2563eb" : "transparent",
+                      fontWeight: active ? 500 : 400,
+                    }}
+                    onMouseEnter={(e) => {
+                      if (active) return;
+                      e.currentTarget.style.background = "#1e293b";
+                      e.currentTarget.style.color = "#cbd5e1";
+                    }}
+                    onMouseLeave={(e) => {
+                      if (active) return;
+                      e.currentTarget.style.background = "transparent";
+                      e.currentTarget.style.color = "#94a3b8";
+                    }}
+                  >
+                    <span style={{ width: "16px", textAlign: "center" }}>
+                      {item.icon}
+                    </span>
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </div>
+
+            <div
+              style={{
+                height: "1px",
+                background: "#1e293b",
+                margin: "5px 12px",
+              }}
+            />
+
+            {/* Profile */}
+            <div className="px-3 pb-2">
+              <div
+                style={{
+                  fontSize: "10px",
+                  fontWeight: 600,
+                  letterSpacing: "0.1em",
+                  textTransform: "uppercase",
+                  color: "#475569",
+                  padding: "0 8px",
+                  marginBottom: "6px",
+                }}
+              >
+                Profile
+              </div>
+              {[
+                {
+                  label: "About",
+                  href: "/systems/corporate/about",
+                  icon: "◎",
+                },
+                {
+                  label: "Contact",
+                  href: "/systems/corporate/contact",
+                  icon: "✉",
+                },
+              ].map((item) => {
+                const active = pathname === item.href;
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    prefetch
+                    className="flex items-center gap-2 px-2.5 py-1.5 rounded text-[13px] no-underline transition-all"
+                    style={{
+                      color: active ? "#ffffff" : "#94a3b8",
+                      background: active ? "#2563eb" : "transparent",
+                      fontWeight: active ? 500 : 400,
+                    }}
+                    onMouseEnter={(e) => {
+                      if (active) return;
+                      e.currentTarget.style.background = "#1e293b";
+                      e.currentTarget.style.color = "#cbd5e1";
+                    }}
+                    onMouseLeave={(e) => {
+                      if (active) return;
+                      e.currentTarget.style.background = "transparent";
+                      e.currentTarget.style.color = "#94a3b8";
+                    }}
+                  >
+                    <span style={{ width: "16px", textAlign: "center" }}>
+                      {item.icon}
+                    </span>
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </div>
+
+            {/* Tech Stack - fills remaining space */}
+            <div className="mt-auto px-3 pt-2 pb-2 border-t border-[#1e293b]">
+              <TechnicalProfileSidebar />
             </div>
           </div>
-        </motion.aside>
+        </aside>
 
         {/* Main content */}
-        <main id="main-content" className="flex-1 p-8 overflow-y-auto">
-          <div className="max-w-5xl mx-auto">{children}</div>
+        <main
+          id="main-content"
+          className="flex-1 overflow-y-auto"
+          style={{
+            padding: "24px 24px",
+            marginLeft: `${sidebarWidthPx}px`,
+          }}
+        >
+          <div style={{ maxWidth: "1400px", margin: "0 auto" }}>{children}</div>
         </main>
       </div>
     </div>
   );
 }
 
-// 4. PUBLIC MODE - Reading-Focused Layout
-// Minimal nav, single column, accessible, content-first
-export function PublicLayout({ children }: LayoutProps) {
-  const { config, readingMode, setReadingMode, mode, setMode } = useMode();
-
-  const modeOptions: { id: Mode; label: string }[] = [
-    { id: "brand", label: "Brand" },
-    { id: "advertising", label: "Advertising" },
-    { id: "corporate", label: "Corporate" },
-    { id: "public", label: "Public" },
-  ];
-
-  return (
-    <div
-      className="min-h-screen"
-      style={{
-        backgroundColor: "#ffffff",
-        fontFamily: "var(--font-atkinson)",
-      }}
-    >
-      {/* Skip link - wireframe: visible on focus */}
-      <a
-        href="#main-content"
-        className="absolute -top-24 left-2 px-4 py-2 bg-[#1a5276] text-white text-sm font-bold rounded transition-all z-50 focus:top-2"
-      >
-        Skip to main content
-      </a>
-
-      {/* Minimal header - wireframe: border-bottom-2, clean */}
-      <motion.header layout className="py-5 border-b-2 border-[#111] mb-12">
-        <div className="max-w-3xl mx-auto px-8 flex items-center justify-between">
-          <span className="text-sm font-bold tracking-wide text-[#111]">
-            Jade Lawrence S. Arcenal
-          </span>
-
-          {/* Mode switcher - Public style: simple text links */}
-          <nav className="flex gap-6">
-            {modeOptions.map((m) => (
-              <button
-                key={m.id}
-                onClick={() => setMode(m.id)}
-                className={`text-sm transition-colors ${
-                  mode === m.id
-                    ? "text-[#1a5276] font-bold underline underline-offset-4"
-                    : "text-[#444] hover:text-[#111]"
-                }`}
-              >
-                {m.label}
-              </button>
-            ))}
-          </nav>
-        </div>
-      </motion.header>
-
-      {/* Reading mode bar - wireframe: bordered, specific text */}
-      <div className="max-w-3xl mx-auto px-8 mb-10">
-        <div className="flex items-center justify-between px-4 py-2.5 bg-[#f8f8f8] border border-[#e5e5e5] text-xs text-[#444]">
-          <span>
-            Reading mode:{" "}
-            {readingMode
-              ? "On — Images hidden, text enlarged"
-              : "Off — Images visible, standard layout"}
-          </span>
-          <button
-            onClick={() => setReadingMode(!readingMode)}
-            className="px-3.5 py-1.5 bg-[#1a5276] text-white text-xs font-bold"
-          >
-            {readingMode ? "Restore layout" : "Simplify layout"} [R]
-          </button>
-        </div>
-      </div>
-
-      {/* Single column reading content */}
-      <main
-        id="main-content"
-        className="max-w-3xl mx-auto px-8 pb-24"
-        style={{
-          lineHeight: readingMode ? "1.8" : "1.6",
-        }}
-      >
-        {children}
-      </main>
-    </div>
-  );
+// 4. E-COMMERCE MODE - Storefront/Showcase Layout
+// Placeholder wrapper: keeps reading-friendly structure until storefront UI is implemented
+export function EcommerceLayout() {
+  return <StorefrontLayout />;
 }

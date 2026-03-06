@@ -50,19 +50,17 @@ const techProfiles: TechProfile[] = [
 export function TechnicalProfileSidebar() {
   return (
     <div className="w-full">
-      <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#1a5fd8] mb-2.5 px-1">
+      <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#1a5fd8] mb-1 px-1">
         Tech Stack
       </p>
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-1">
         {techProfiles.map((profile) => (
-          <motion.div
+          <div
             key={profile.category}
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="bg-white/5 border border-white/[0.08] rounded-md p-2.5"
+            className="bg-white/5 border border-white/8 rounded-md p-1.5"
           >
             <p
-              className="text-[9px] font-bold uppercase tracking-wide mb-1.5"
+              className="text-[9px] font-bold uppercase tracking-wide mb-0.5"
               style={{ color: profile.color }}
             >
               {profile.category}
@@ -71,13 +69,13 @@ export function TechnicalProfileSidebar() {
               {profile.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="text-[10px] px-1.5 py-0.5 bg-white/[0.08] text-[#94a3b8] rounded-sm font-medium"
+                  className="text-[9px] px-1.5 py-[1px] bg-white/8 text-[#94a3b8] rounded-sm font-medium"
                 >
                   {skill}
                 </span>
               ))}
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
     </div>

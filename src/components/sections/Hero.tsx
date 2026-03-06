@@ -1,20 +1,10 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useMode } from "@/context/ModeContext";
 import { SpringBox } from "@/components/motion/SpringBox";
 import { MorphHeading, MorphText } from "@/components/motion/MorphText";
 import { Button } from "@/components/ui/Button";
-import {
-  AdvertisingHeadline,
-  ShippedTicker,
-  StatsBar,
-  SwingingFeatureCard,
-  OpenToWorkBadge,
-  LiveCounter,
-  AdvertisingWorkSection,
-  AdvertisingAboutSection,
-} from "@/components/advertising/AdvertisingLayout";
+import { AdvertisingPage } from "@/components/advertising/AdvertisingLayout";
 import { projects } from "@/data/projects";
 
 export function Hero() {
@@ -67,215 +57,307 @@ export function Hero() {
   // Brand Mode hero per wireframe - clean, no duplicate sections
   if (isBrand) {
     return (
-      <section id="work" style={{ backgroundColor: "#faf7f2" }}>
-        {/* Top Hero Section */}
-        <div className="pt-20 pb-16 px-6">
-          <div className="max-w-full">
-            {/* Eyebrow */}
-            <p
-              className="text-[11px] uppercase tracking-[0.18em] mb-5"
-              style={{ color: "#c0622f", fontFamily: "var(--font-dm-sans)" }}
-            >
-              Junior Full-Stack Developer
-            </p>
+      <section
+        id="hero"
+        style={{
+          minHeight: "88vh",
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          borderBottom: "1px solid #d8d3c8",
+          overflow: "hidden",
+          background: "#f5f2ec",
+        }}
+      >
+        <div
+          style={{
+            padding: "clamp(16px,2vw,24px) clamp(32px,5vw,80px)",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            borderRight: "1px solid #d8d3c8",
+            position: "relative",
+          }}
+        >
+          <div
+            style={{
+              position: "absolute",
+              left: "18px",
+              top: "50%",
+              transform: "translateY(-50%) rotate(-90deg)",
+              fontFamily: "var(--font-dm-mono)",
+              fontSize: "9px",
+              color: "#d8d3c8",
+              letterSpacing: "0.2em",
+              textTransform: "uppercase",
+              whiteSpace: "nowrap",
+            }}
+          >
+            Systems Analyst · 2025
+          </div>
 
-            {/* Headline with italic "with intent" */}
-            <h1
-              className="text-7xl leading-none mb-6"
+          <div>
+            <div
               style={{
-                fontFamily: "var(--font-playfair)",
-                color: "#1a1209",
-                fontWeight: 400,
+                fontFamily: "var(--font-dm-mono)",
+                fontSize: "11px",
+                color: "#c0622f",
+                letterSpacing: "0.16em",
+                textTransform: "uppercase",
+                marginBottom: "20px",
+                display: "flex",
+                alignItems: "center",
+                gap: "10px",
               }}
             >
-              Systems built
+              <span style={{ color: "#d8d3c8" }}>01</span>
+              Junior Systems Analyst
+            </div>
+
+            <h1
+              style={{
+                fontFamily: "var(--font-playfair)",
+                fontSize: "clamp(52px, 6.5vw, 96px)",
+                lineHeight: 1,
+                letterSpacing: "-0.03em",
+                color: "#1a1916",
+                marginBottom: "32px",
+                fontWeight: 700,
+              }}
+            >
+              I define what
               <br />
-              <span className="italic">with intent.</span>
+              gets built,
+              <em
+                style={{
+                  fontStyle: "italic",
+                  color: "#c0622f",
+                  display: "block",
+                  fontWeight: 700,
+                }}
+              >
+                then help
+                <br />
+                build it.
+              </em>
             </h1>
 
-            {/* Subhead */}
             <p
-              className="text-base leading-relaxed max-w-md mb-10"
-              style={{ color: "#7a6a58", fontFamily: "var(--font-dm-sans)" }}
+              style={{
+                fontSize: "16px",
+                color: "#6b6560",
+                lineHeight: 1.8,
+                maxWidth: "440px",
+                marginBottom: "48px",
+                fontWeight: 300,
+              }}
             >
-              I build complete web systems — from data model to deployment — and
-              I care about why each decision is made, not just that it works.
+              Based in Koronadal City, South Cotabato. I map systems before they
+              exist —{" "}
+              <strong style={{ color: "#1a1916", fontWeight: 500 }}>
+                user roles, access logic, state machines, requirements
+              </strong>
+              — so that when development starts, every decision has a reason.
             </p>
 
-            {/* CTA Row */}
-            <div className="flex gap-4 items-center">
+            <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
               <a
                 href="#work"
-                className="px-8 py-3.5 text-white text-sm uppercase tracking-wide font-semibold"
-                style={{ backgroundColor: "#c0622f" }}
+                style={{
+                  padding: "13px 32px",
+                  background: "#1a1916",
+                  border: "none",
+                  fontFamily: "var(--font-dm-sans)",
+                  fontSize: "12px",
+                  fontWeight: 500,
+                  letterSpacing: "0.1em",
+                  textTransform: "uppercase",
+                  color: "#f5f2ec",
+                  textDecoration: "none",
+                  display: "inline-block",
+                }}
               >
                 See the work
               </a>
               <a
-                href="/systems"
-                className="text-sm italic underline"
-                style={{ color: "#7a6a58" }}
+                href="#decisions"
+                style={{
+                  fontSize: "12px",
+                  color: "#6b6560",
+                  letterSpacing: "0.06em",
+                  textTransform: "uppercase",
+                  textDecoration: "none",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "6px",
+                }}
               >
-                View design system demo →
+                Read my decisions <span aria-hidden="true">↓</span>
               </a>
             </div>
           </div>
+
+          <div
+            style={{
+              fontFamily: "var(--font-dm-mono)",
+              fontSize: "10px",
+              color: "#b5b0a8",
+              letterSpacing: "0.08em",
+              marginTop: "48px",
+            }}
+          >
+            Koronadal City, South Cotabato, PH
+          </div>
         </div>
 
-        {/* How I Work & Think - Merged Section for Brand Mode */}
-        <div className="py-16 px-6 border-t" style={{ borderColor: "#e5ddd4" }}>
-          <div className="max-w-full mx-auto">
-            <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-start">
-              {/* Left: How I Work with Image */}
-              <div className="flex flex-col md:flex-row gap-6">
-                {/* Image placeholder */}
+        <div
+          style={{
+            background: "#ede9e0",
+            padding: "clamp(48px,6vw,96px) clamp(32px,5vw,64px)",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            position: "relative",
+            overflow: "hidden",
+          }}
+        >
+          <div
+            style={{
+              position: "absolute",
+              bottom: "-20px",
+              right: "-10px",
+              fontFamily: "var(--font-playfair)",
+              fontSize: "200px",
+              fontWeight: 900,
+              color: "#e8e3d8",
+              lineHeight: 1,
+              pointerEvents: "none",
+              letterSpacing: "-0.08em",
+            }}
+          >
+            SA
+          </div>
+
+          <div
+            style={{
+              fontFamily: "var(--font-dm-mono)",
+              fontSize: "10px",
+              color: "#b5b0a8",
+              letterSpacing: "0.16em",
+              textTransform: "uppercase",
+              marginBottom: "32px",
+              position: "relative",
+              zIndex: 1,
+            }}
+          >
+            How I approach every system
+          </div>
+
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "1px",
+              position: "relative",
+              zIndex: 1,
+            }}
+          >
+            {[
+              {
+                n: "01",
+                t: "Talk to stakeholders first",
+                b: "Before drawing a single flow, I ask: who has the problem, what does it cost them, and what does success look like to them — not to me.",
+              },
+              {
+                n: "02",
+                t: "Map roles before pages",
+                b: "Every page is an access control decision. I define who can see what and why before any interface exists.",
+              },
+              {
+                n: "03",
+                t: "Model states before code",
+                b: "Every workflow has explicit states and valid transitions. No ambiguous states — each one is a business rule enforced at the data layer.",
+              },
+              {
+                n: "04",
+                t: "Document gaps honestly",
+                b: "If a requirement is still in progress, it is tracked — not hidden. A systems analyst who shows gaps is more trusted than one who hides them.",
+              },
+            ].map((s) => (
+              <div
+                key={s.n}
+                style={{
+                  background: "#f5f2ec",
+                  border: "1px solid #d8d3c8",
+                  padding: "20px 24px",
+                  display: "grid",
+                  gridTemplateColumns: "36px 1fr",
+                  gap: "14px",
+                  alignItems: "start",
+                }}
+              >
                 <div
-                  className="w-full md:w-1/2 aspect-square md:aspect-auto md:h-80 flex items-center justify-center shrink-0"
-                  style={{ backgroundColor: "#e5ddd4" }}
-                >
-                  <span
-                    className="text-xs uppercase tracking-wider"
-                    style={{ color: "#9a8a78" }}
-                  >
-                    Image
-                  </span>
-                </div>
-
-                {/* Content */}
-                <div className="flex-1">
-                  <h2
-                    className="text-3xl mb-4"
-                    style={{
-                      fontFamily: "var(--font-playfair)",
-                      color: "#1a1209",
-                      fontWeight: 400,
-                    }}
-                  >
-                    How I work.
-                  </h2>
-                  <div
-                    className="space-y-3 text-sm leading-relaxed"
-                    style={{ color: "#7a6a58" }}
-                  >
-                    <p>
-                      I am a junior full-stack developer based in the
-                      Philippines, specializing in Next.js, Prisma, and
-                      relational databases. I build complete systems — not just
-                      interfaces.
-                    </p>
-                    <p>
-                      I completed a government internship that required me to
-                      understand real constraints: low-bandwidth environments,
-                      non-technical users, and strict data handling
-                      requirements.
-                    </p>
-                    <p style={{ color: "#c0622f", fontStyle: "italic" }}>
-                      Currently studying system design patterns and writing my
-                      first meaningful tests.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right: How I Think */}
-              <div>
-                <h2
-                  className="text-3xl mb-6"
                   style={{
                     fontFamily: "var(--font-playfair)",
-                    color: "#1a1209",
-                    fontWeight: 400,
+                    fontSize: "28px",
+                    color: "#d8d3c8",
+                    lineHeight: 1,
+                    fontWeight: 700,
                   }}
                 >
-                  How I think.
-                </h2>
-                <div className="space-y-6">
-                  {/* Principle 01 */}
-                  <div className="flex gap-4">
-                    <span
-                      className="text-4xl font-light shrink-0"
-                      style={{
-                        color: "#e5ddd4",
-                        fontFamily: "var(--font-playfair)",
-                      }}
-                    >
-                      01
-                    </span>
-                    <div>
-                      <h3
-                        className="font-semibold text-sm mb-1"
-                        style={{ color: "#1a1209" }}
-                      >
-                        Start with the data model
-                      </h3>
-                      <p
-                        className="text-sm leading-relaxed"
-                        style={{ color: "#7a6a58" }}
-                      >
-                        Every system decision flows from how the data is
-                        structured. I normalize before I build UI.
-                      </p>
-                    </div>
+                  {s.n}
+                </div>
+                <div>
+                  <div
+                    style={{
+                      fontSize: "13px",
+                      fontWeight: 500,
+                      color: "#1a1916",
+                      marginBottom: "4px",
+                      letterSpacing: "0.01em",
+                    }}
+                  >
+                    {s.t}
                   </div>
-
-                  {/* Principle 02 */}
-                  <div className="flex gap-4">
-                    <span
-                      className="text-4xl font-light shrink-0"
-                      style={{
-                        color: "#e5ddd4",
-                        fontFamily: "var(--font-playfair)",
-                      }}
-                    >
-                      02
-                    </span>
-                    <div>
-                      <h3
-                        className="font-semibold text-sm mb-1"
-                        style={{ color: "#1a1209" }}
-                      >
-                        Authentication from day one
-                      </h3>
-                      <p
-                        className="text-sm leading-relaxed"
-                        style={{ color: "#7a6a58" }}
-                      >
-                        Adding auth later breaks architecture. I design role
-                        boundaries before writing a single route.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Principle 03 */}
-                  <div className="flex gap-4">
-                    <span
-                      className="text-4xl font-light shrink-0"
-                      style={{
-                        color: "#e5ddd4",
-                        fontFamily: "var(--font-playfair)",
-                      }}
-                    >
-                      03
-                    </span>
-                    <div>
-                      <h3
-                        className="font-semibold text-sm mb-1"
-                        style={{ color: "#1a1209" }}
-                      >
-                        State machines govern workflows
-                      </h3>
-                      <p
-                        className="text-sm leading-relaxed"
-                        style={{ color: "#7a6a58" }}
-                      >
-                        Borrowing status, reservation flow, billing states — all
-                        explicit, never implicit.
-                      </p>
-                    </div>
+                  <div
+                    style={{
+                      fontSize: "12px",
+                      color: "#6b6560",
+                      lineHeight: 1.6,
+                    }}
+                  >
+                    {s.b}
                   </div>
                 </div>
               </div>
-            </div>
+            ))}
+          </div>
+
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "7px",
+              padding: "8px 16px",
+              border: "1px solid #d8d3c8",
+              background: "#f5f2ec",
+              fontSize: "11px",
+              color: "#6b6560",
+              marginTop: "32px",
+              letterSpacing: "0.04em",
+              position: "relative",
+              zIndex: 1,
+              width: "fit-content",
+            }}
+          >
+            <span
+              style={{
+                width: "7px",
+                height: "7px",
+                borderRadius: "50%",
+                background: "#22c55e",
+              }}
+            />
+            Open to work · Junior Systems Analyst
           </div>
         </div>
       </section>
@@ -284,82 +366,7 @@ export function Hero() {
 
   // Advertising Mode hero per wireframe - FULL LAYOUT
   if (isAdvertising) {
-    return (
-      <section
-        id="work"
-        className="pb-16"
-        style={{
-          backgroundColor: "#000000",
-        }}
-      >
-        {/* Top: Main Headline + Ticker */}
-        <div className="px-6 py-10">
-          <div className="max-w-full mx-auto">
-            {/* Headline at very top */}
-            <AdvertisingHeadline />
-
-            {/* Shipped Ticker below headline */}
-            <div className="mt-8">
-              <ShippedTicker />
-            </div>
-          </div>
-        </div>
-
-        {/* Main Content Area: Featured Project + Stats */}
-        <div className="px-6 py-10">
-          <div className="max-w-full mx-auto">
-            <div className="grid md:grid-cols-2 gap-12 items-start">
-              {/* Left: Swinging Featured Card */}
-              <div className="pt-8">
-                <SwingingFeatureCard />
-              </div>
-
-              {/* Right: Stats + CTAs */}
-              <div className="space-y-8">
-                {/* Live Counter */}
-                <LiveCounter />
-
-                {/* Stats Bar */}
-                <StatsBar />
-
-                {/* Description */}
-                <p
-                  className="text-base leading-relaxed"
-                  style={{ color: "#888888" }}
-                >
-                  Full-stack web and mobile system for a real library managing
-                  500+ books. Librarians. Students. Admins. Role-based access,
-                  borrow workflows, 18 status states.
-                </p>
-
-                {/* CTA Row */}
-                <div className="flex gap-4 pt-4">
-                  <a
-                    href="#work"
-                    className="px-8 py-3 text-white text-xs uppercase tracking-wider font-black"
-                    style={{ backgroundColor: "#ff3a00" }}
-                  >
-                    See the work
-                  </a>
-                  <a
-                    href="https://github.com/kashidoru"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-3 text-xs uppercase tracking-wider font-bold underline"
-                    style={{ color: "#555555" }}
-                  >
-                    View on GitHub →
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Open to Work Badge - Fixed */}
-        <OpenToWorkBadge />
-      </section>
-    );
+    return <AdvertisingPage />;
   }
 
   // Default hero for other modes

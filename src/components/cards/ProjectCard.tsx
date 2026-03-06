@@ -13,104 +13,418 @@ interface ProjectCardProps {
   isFeatured?: boolean;
 }
 
-// Brand Mode: Horizontal layout card per wireframe
-function BrandCard({ project, index }: { project: Project; index: number }) {
+function BrandCard({ project }: { project: Project; index?: number }) {
   const [isHovered, setIsHovered] = useState(false);
+  const isKcmi = project.id.toLowerCase().includes("kcmi");
+  const isGov = project.id.toLowerCase().includes("gov");
+
+  const meta = isKcmi
+    ? { cat: "Library · Inventory · Workflow", status: "Deployed" }
+    : isGov
+      ? { cat: "Government · Access Control · Audit", status: "In Progress" }
+      : { cat: "Selected Work", status: "" };
+
+  const chips = isKcmi
+    ? ["Next.js", "Prisma", "MySQL", "React Native"]
+    : isGov
+      ? ["Requirements", "Role Design", "Next.js", "Vercel"]
+      : project.tags.slice(0, 4);
 
   return (
     <SpringBox layoutId={`card-${project.id}`} stagger="cards">
       <article
-        className="flex gap-0 border border-[#e5ddd4] bg-white overflow-hidden"
-        style={{ minHeight: "320px" }}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
+        style={{
+          background: "#f5f2ec",
+          border: "1px solid #d8d3c8",
+          overflow: "hidden",
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          transform: isHovered ? "translateY(-2px)" : "translateY(0)",
+          boxShadow: isHovered ? "0 10px 30px rgba(26,25,22,0.08)" : "none",
+          transition: "transform 0.18s ease, box-shadow 0.18s ease",
+        }}
       >
-        {/* Left side: Image placeholder with pull quote overlay on hover */}
         <div
-          className="relative w-[45%] bg-[#e8dfd4] flex items-center justify-center"
-          style={{ minHeight: "320px" }}
+          style={{
+            height: "220px",
+            background: isGov ? "#ede9e0" : "#e8e3d8",
+            borderBottom: "1px solid #d8d3c8",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "22px",
+            position: "relative",
+            overflow: "hidden",
+            filter: isHovered ? "saturate(1.05)" : "saturate(1)",
+            transition: "filter 0.18s ease",
+          }}
         >
-          {/* Image placeholder box */}
-          <div className="w-full h-full bg-[#d4c8b8] flex items-center justify-center">
-            <span className="text-[#a09080] text-xs uppercase tracking-wider">
-              Image
-            </span>
-          </div>
-
-          {/* Pull quote on hover - centered over image */}
-          <AnimatePresence>
-            {isHovered && project.pullQuote && (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.25, ease: "easeOut" }}
-                className="absolute inset-0 flex items-center justify-center bg-[#faf7f2]/90 p-6"
-              >
-                <p
-                  className="text-center text-xl italic"
-                  style={{
-                    fontFamily: "var(--font-playfair)",
-                    color: "#c0622f",
-                    lineHeight: 1.4,
-                  }}
-                >
-                  &ldquo;{project.pullQuote}&rdquo;
-                </p>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-
-        {/* Right side: Content */}
-        <div className="flex-1 p-8 flex flex-col justify-center">
-          {/* Tech tags - uppercase, small, at top */}
-          <div className="mb-4">
-            <span
-              className="text-[10px] uppercase tracking-[0.15em] text-[#c0622f] font-semibold"
-              style={{ fontFamily: "var(--font-dm-sans)" }}
-            >
-              {project.tags.map((tag) => tag.toUpperCase()).join(" · ")}
-            </span>
-          </div>
-
-          {/* Title - large serif */}
-          <h3
-            className="text-3xl mb-5 leading-tight"
+          <div
             style={{
-              fontFamily: "var(--font-playfair)",
-              color: "#1a1209",
-              fontWeight: 400,
+              position: "absolute",
+              bottom: "12px",
+              right: "14px",
+              fontFamily: "var(--font-dm-mono)",
+              fontSize: "9px",
+              color: "#b5b0a8",
+              letterSpacing: "0.1em",
             }}
           >
-            {project.title}
-          </h3>
+            {isKcmi
+              ? "KCMI · 2024 · Deployed"
+              : "Gov Agency · 2025 · Internship"}
+          </div>
 
-          {/* Problem Statement - orange left border */}
-          {project.problemStatement && (
-            <div className="mb-5 pl-4 border-l-2 border-[#c0622f]">
-              <p
-                className="text-sm leading-relaxed italic"
+          {isKcmi ? (
+            <div
+              style={{
+                width: "100%",
+                display: "flex",
+                flexDirection: "column",
+                gap: "6px",
+              }}
+            >
+              {[
+                {
+                  l: "requirements",
+                  t: "6 stakeholder problems → 6 requirements",
+                  bg: "#f5ece6",
+                  fg: "#c0622f",
+                },
+                {
+                  l: "roles",
+                  t: "Librarian · Student · Admin — 3 roles",
+                  bg: "#e8f0e8",
+                  fg: "#2d5a2d",
+                },
+                {
+                  l: "data model",
+                  t: "18 models · normalized · type-safe",
+                  bg: "#e8eef8",
+                  fg: "#1d4ed8",
+                },
+                {
+                  l: "states",
+                  t: "19 explicit borrow states · no ambiguity",
+                  bg: "#f8f0d8",
+                  fg: "#8b6914",
+                },
+              ].map((r) => (
+                <div
+                  key={r.l}
+                  style={{ display: "flex", alignItems: "center", gap: "6px" }}
+                >
+                  <span
+                    style={{
+                      fontFamily: "var(--font-dm-mono)",
+                      fontSize: "9px",
+                      color: "#6b6560",
+                      minWidth: "80px",
+                      letterSpacing: "0.06em",
+                    }}
+                  >
+                    {r.l}
+                  </span>
+                  <div
+                    style={{
+                      flex: 1,
+                      height: "20px",
+                      borderRadius: "2px",
+                      display: "flex",
+                      alignItems: "center",
+                      padding: "0 8px",
+                      fontFamily: "var(--font-dm-mono)",
+                      fontSize: "9px",
+                      fontWeight: 500,
+                      background: r.bg,
+                      color: r.fg,
+                    }}
+                  >
+                    {r.t}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div style={{ width: "100%" }}>
+              <div
                 style={{
-                  fontFamily: "var(--font-dm-sans)",
-                  color: "#7a6a58",
+                  display: "flex",
+                  gap: "4px",
+                  marginBottom: "4px",
+                  paddingLeft: "72px",
                 }}
               >
-                {project.problemStatement}
-              </p>
+                {["Supvr/Admin", "Manager", "Staff", "Public"].map((r) => (
+                  <span
+                    key={r}
+                    style={{
+                      flex: 1,
+                      fontFamily: "var(--font-dm-mono)",
+                      fontSize: "8px",
+                      color: "#b5b0a8",
+                      textAlign: "center",
+                      letterSpacing: "0.06em",
+                      textTransform: "uppercase",
+                    }}
+                  >
+                    {r}
+                  </span>
+                ))}
+              </div>
+
+              {[
+                {
+                  page: "Dashboard",
+                  cells: ["g", "g", "b", "r"],
+                  txt: ["✓", "✓", "R", "✕"],
+                },
+                {
+                  page: "Evaluation",
+                  cells: ["g", "g", "g", "a"],
+                  txt: ["✓", "✓", "✓", "★"],
+                },
+                {
+                  page: "Eval Results",
+                  cells: ["g", "g", "r", "r"],
+                  txt: ["✓", "✓", "✕", "✕"],
+                },
+                {
+                  page: "Staff Records",
+                  cells: ["g", "b", "r", "r"],
+                  txt: ["✓", "R", "✕", "✕"],
+                },
+                {
+                  page: "Settings",
+                  cells: ["g", "r", "r", "r"],
+                  txt: ["✓", "✕", "✕", "✕"],
+                },
+              ].map((row) => (
+                <div
+                  key={row.page}
+                  style={{
+                    display: "flex",
+                    gap: "4px",
+                    alignItems: "center",
+                    marginBottom: "3px",
+                  }}
+                >
+                  <span
+                    style={{
+                      fontFamily: "var(--font-dm-mono)",
+                      fontSize: "8px",
+                      color: "#6b6560",
+                      width: "72px",
+                      flexShrink: 0,
+                      letterSpacing: "0.04em",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {row.page}
+                  </span>
+                  {row.cells.map((c, idx) => {
+                    const bg =
+                      c === "g"
+                        ? "#dcfce7"
+                        : c === "b"
+                          ? "#dbeafe"
+                          : c === "r"
+                            ? "#fee2e2"
+                            : "#fef9c3";
+                    const fg =
+                      c === "g"
+                        ? "#166534"
+                        : c === "b"
+                          ? "#1e40af"
+                          : c === "r"
+                            ? "#991b1b"
+                            : "#854d0e";
+                    return (
+                      <div
+                        key={`${row.page}-${idx}`}
+                        style={{
+                          flex: 1,
+                          height: "16px",
+                          borderRadius: "1px",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          fontSize: "8px",
+                          fontWeight: 700,
+                          background: bg,
+                          color: fg,
+                        }}
+                      >
+                        {row.txt[idx]}
+                      </div>
+                    );
+                  })}
+                </div>
+              ))}
             </div>
           )}
+        </div>
 
-          {/* Description */}
-          <p
-            className="text-sm leading-relaxed"
+        <div
+          style={{
+            padding: "24px 28px",
+            flex: 1,
+            display: "flex",
+            flexDirection: "column",
+          }}
+        >
+          <div
             style={{
-              fontFamily: "var(--font-dm-sans)",
-              color: "#5a5045",
+              display: "flex",
+              alignItems: "center",
+              gap: "12px",
+              marginBottom: "10px",
             }}
           >
-            {project.description}
+            <span
+              style={{
+                fontFamily: "var(--font-dm-mono)",
+                fontSize: "10px",
+                color: "#c0622f",
+                letterSpacing: "0.12em",
+                textTransform: "uppercase",
+              }}
+            >
+              {meta.cat}
+            </span>
+            {meta.status ? (
+              <span
+                style={{
+                  fontSize: "10px",
+                  padding: "2px 8px",
+                  border: "1px solid #d8d3c8",
+                  color: "#6b6560",
+                  letterSpacing: "0.06em",
+                }}
+              >
+                {meta.status}
+              </span>
+            ) : null}
+          </div>
+
+          <h3
+            style={{
+              fontFamily: "var(--font-playfair)",
+              fontSize: "22px",
+              letterSpacing: "-0.01em",
+              color: "#1a1916",
+              marginBottom: "14px",
+              lineHeight: 1.2,
+              fontWeight: 700,
+            }}
+          >
+            {isGov ? "Government Agency System Redesign" : project.title}
+          </h3>
+
+          <div
+            style={{
+              fontFamily: "var(--font-playfair)",
+              fontSize: "15px",
+              fontStyle: "italic",
+              color: "#5a544f",
+              lineHeight: 1.7,
+              padding: "12px 16px",
+              borderLeft: "2px solid #d8d3c8",
+              marginBottom: "16px",
+            }}
+          >
+            {isKcmi ? (
+              <>
+                "Built for{" "}
+                <strong style={{ color: "#1a1916", fontStyle: "normal" }}>
+                  the librarian who lost track of 200 books a year
+                </strong>
+                — and the students who never knew if what they needed was
+                available."
+              </>
+            ) : (
+              <>
+                "Built for{" "}
+                <strong style={{ color: "#1a1916", fontStyle: "normal" }}>
+                  a government office where everyone shares two roles
+                </strong>
+                — and the public needed access without ever creating an
+                account."
+              </>
+            )}
+          </div>
+
+          <p
+            style={{
+              fontSize: "14px",
+              color: "#5a544f",
+              lineHeight: 1.75,
+              marginBottom: "18px",
+              fontWeight: 300,
+            }}
+          >
+            {isKcmi
+              ? "A real library with a real problem: paper-based tracking, no availability visibility, manual follow-up for overdue books. I defined the requirements, mapped three user roles, modeled 19 explicit workflow states, and shipped a full web and mobile system in 6 weeks."
+              : "No codebase, no documentation — only screenshots of the old system and a supervisor walkthrough of what was broken. I mapped four access levels, merged supervisor and admin into one role by design, and rebuilt from scratch."}
           </p>
+
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              paddingTop: "16px",
+              borderTop: "1px solid #d8d3c8",
+              marginTop: "auto",
+            }}
+          >
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "5px" }}>
+              {chips.map((c) => (
+                <span
+                  key={c}
+                  style={{
+                    fontFamily: "var(--font-dm-mono)",
+                    fontSize: "10px",
+                    padding: "3px 9px",
+                    border: "1px solid #d8d3c8",
+                    color: "#6b6560",
+                  }}
+                >
+                  {c}
+                </span>
+              ))}
+            </div>
+            <a
+              href="#decisions"
+              style={{
+                fontSize: "11px",
+                color: "#c0622f",
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                textDecoration: isHovered ? "underline" : "none",
+                fontWeight: 500,
+                display: "flex",
+                alignItems: "center",
+                gap: "5px",
+                whiteSpace: "nowrap",
+                transition:
+                  "color 0.15s ease, text-decoration-color 0.15s ease",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.color = "#1a1916";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.color = "#c0622f";
+              }}
+            >
+              Read decisions <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
       </article>
     </SpringBox>
@@ -221,7 +535,7 @@ export function ProjectCard({
 }: ProjectCardProps) {
   const { layout, mode, showMetrics, readingMode } = useMode();
   const isAdvertising = mode === "advertising";
-  const isPublic = mode === "public";
+  const isPublic = layout.layoutStructure === "reading";
   const isCorporate = mode === "corporate";
   const isBrand = mode === "brand";
   const [isHovered, setIsHovered] = useState(false);
@@ -496,4 +810,3 @@ export function ProjectCard({
     </SpringBox>
   );
 }
-

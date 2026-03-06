@@ -1,6 +1,32 @@
 import { ModeConfig, Mode } from '@/types';
 
 export const modeConfigs: Record<Mode, ModeConfig> = {
+  public: {
+    layout: {
+      heroAlignment: 'left',
+      heroSize: 'large',
+      gridCols: 2,
+      cardImagePosition: 'top',
+      aboutLayout: 'two-col-img',
+      contactLayout: 'email-display',
+      navAlignment: 'center',
+      ctaPosition: 'below',
+      sectionOrder: ['hero', 'work', 'about', 'contact'],
+      layoutStructure: 'editorial',
+      navPosition: 'minimal',
+    },
+    microcopy: {
+      heroTagline: 'Systems built\nwith intent.',
+      ctaLabel: 'See the work',
+      aboutHeading: 'How I work',
+      contactHeading: "Let's talk",
+    },
+    spring: {
+      stiffness: 120,
+      damping: 14,
+      mass: 1.0,
+    },
+  },
   brand: {
     layout: {
       heroAlignment: 'left',
@@ -82,7 +108,7 @@ export const modeConfigs: Record<Mode, ModeConfig> = {
       mass: 1.0,
     },
   },
-  public: {
+  ecommerce: {
     layout: {
       heroAlignment: 'left',
       heroSize: 'small',
@@ -98,9 +124,9 @@ export const modeConfigs: Record<Mode, ModeConfig> = {
       navPosition: 'minimal',
     },
     microcopy: {
-      heroTagline: 'Work available here.',
-      ctaLabel: 'Go to projects',
-      aboutHeading: 'About this person',
+      heroTagline: 'E-commerce mode.',
+      ctaLabel: 'Browse storefront UI',
+      aboutHeading: 'Storefront notes',
       contactHeading: 'Contact',
     },
     spring: {

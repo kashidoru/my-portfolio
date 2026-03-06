@@ -1,4 +1,4 @@
-export type Mode = 'brand' | 'advertising' | 'corporate' | 'public';
+export type Mode = 'public' | 'brand' | 'advertising' | 'corporate' | 'ecommerce';
 
 export type SectionId = 'hero' | 'work' | 'about' | 'contact';
 
