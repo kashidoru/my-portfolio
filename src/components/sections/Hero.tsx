@@ -110,7 +110,7 @@ export function Hero() {
               }}
             >
               <span style={{ color: "#d8d3c8" }}>01</span>
-              Junior Systems Analyst
+              Junior Business Systems Analyst
             </div>
 
             <h1
@@ -264,7 +264,7 @@ export function Hero() {
             {[
               {
                 n: "01",
-                t: "Talk to stakeholders first",
+                t: "Stakeholder requirements first",
                 b: "Before drawing a single flow, I ask: who has the problem, what does it cost them, and what does success look like to them — not to me.",
               },
               {
@@ -357,7 +357,7 @@ export function Hero() {
                 background: "#22c55e",
               }}
             />
-            Open to work · Junior Systems Analyst
+            Open to work · Junior Business Systems Analyst
           </div>
         </div>
       </section>

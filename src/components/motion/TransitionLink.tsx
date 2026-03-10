@@ -27,11 +27,17 @@ export function TransitionLink({
   children,
   className,
   style,
+  onClick,
+  onMouseEnter,
+  onMouseLeave,
 }: {
   href: string;
   children: ReactNode;
   className?: string;
   style?: React.CSSProperties;
+  onClick?: (e: React.MouseEvent) => void;
+  onMouseEnter?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+  onMouseLeave?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }) {
   const router = useRouter();
 
@@ -41,6 +47,7 @@ export function TransitionLink({
 
   const handleClick = useCallback(
     (e: React.MouseEvent) => {
+      onClick?.(e);
       const current = window.location.pathname;
       const isTransition =
         (current === "/" && href === "/systems") ||
@@ -198,7 +205,14 @@ export function TransitionLink({
   );
 
   return (
-    <Link href={href} onClick={handleClick} className={className} style={style}>
+    <Link
+      href={href}
+      onClick={handleClick}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      className={className}
+      style={style}
+    >
       {children}
     </Link>
   );

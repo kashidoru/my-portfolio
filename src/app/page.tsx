@@ -134,6 +134,17 @@ export default function Home() {
             >
               About
             </a>
+            <TransitionLink
+              href="/start"
+              style={{
+                fontSize: "13px",
+                color: pageTokens.mid,
+                textDecoration: "none",
+                transition: "color 0.15s",
+              }}
+            >
+              Modes ↗
+            </TransitionLink>
             <a
               href="#contact"
               style={{
@@ -152,7 +163,7 @@ export default function Home() {
               Contact
             </a>
             <TransitionLink
-              href="/systems"
+              href="/start"
               style={{
                 fontSize: "12px",
                 fontWeight: 500,
@@ -1209,7 +1220,7 @@ export default function Home() {
                   LinkedIn ↗
                 </a>
                 <TransitionLink
-                  href="/systems"
+                  href="/start"
                   style={{
                     fontSize: "13px",
                     color: pageTokens.mid,
@@ -1262,7 +1273,7 @@ export default function Home() {
                     marginBottom: "14px",
                   }}
                 >
-                  Junior Systems Analyst
+                  Junior Business Systems Analyst
                 </div>
                 <div
                   className="flex flex-wrap gap-1.5"
@@ -1348,7 +1359,7 @@ export default function Home() {
             2026 {personalInfo.name}
           </span>
           <TransitionLink
-            href="/systems"
+            href="/start"
             style={{
               fontSize: "12px",
               fontWeight: 500,

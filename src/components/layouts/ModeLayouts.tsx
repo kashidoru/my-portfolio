@@ -222,7 +222,7 @@ export function BrandLayout({ children }: LayoutProps) {
             letterSpacing: "0.04em",
           }}
         >
-          © 2025 Jade Lawrence S. Arcenal · Junior Systems Analyst
+          © 2025 Jade Lawrence S. Arcenal · Junior Business Systems Analyst
         </span>
         <a
           href="/systems"

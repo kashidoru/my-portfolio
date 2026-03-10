@@ -369,8 +369,8 @@ function BrandCard({ project }: { project: Project; index?: number }) {
             }}
           >
             {isKcmi
-              ? "A real library with a real problem: paper-based tracking, no availability visibility, manual follow-up for overdue books. I defined the requirements, mapped three user roles, modeled 19 explicit workflow states, and shipped a full web and mobile system in 6 weeks."
-              : "No codebase, no documentation — only screenshots of the old system and a supervisor walkthrough of what was broken. I mapped four access levels, merged supervisor and admin into one role by design, and rebuilt from scratch."}
+              ? "A real library with a real problem: paper-based tracking, no availability visibility, manual follow-up for overdue books. I defined the requirements, mapped three user roles, modeled 19 explicit workflow states, and shipped a full web and mobile system in 6 weeks. I also build — using AI tools to implement, then checking every output against the requirements I wrote before the first line of code was generated."
+              : "No codebase, no documentation — only screenshots of the old system and a supervisor walkthrough of what was broken. I mapped four access levels, merged supervisor and admin into one role by design, and rebuilt from scratch. After the internship I went back and formally documented what should have been written before development started — problem statement, requirements list, user role definitions, and decision log. Nobody asked me to. That is what an analyst does."}
           </p>
 
           <div
@@ -398,6 +398,34 @@ function BrandCard({ project }: { project: Project; index?: number }) {
                   {c}
                 </span>
               ))}
+              {isGov ? (
+                <>
+                  <span
+                    style={{
+                      fontFamily: "var(--font-dm-mono)",
+                      fontSize: "10px",
+                      padding: "3px 9px",
+                      border: "1px solid #d8d3c8",
+                      background: "#fefce8",
+                      color: "#854d0e",
+                    }}
+                  >
+                    Gap Analysis
+                  </span>
+                  <span
+                    style={{
+                      fontFamily: "var(--font-dm-mono)",
+                      fontSize: "10px",
+                      padding: "3px 9px",
+                      border: "1px solid #d8d3c8",
+                      background: "#fefce8",
+                      color: "#854d0e",
+                    }}
+                  >
+                    Retroactive Docs
+                  </span>
+                </>
+              ) : null}
             </div>
             <a
               href="#decisions"
