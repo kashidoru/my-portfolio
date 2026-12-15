@@ -13,9 +13,9 @@ import {
 } from "./fonts";
 
 export const metadata: Metadata = {
-  title: "Jade Lawrence S. Arcenal — Junior Business Systems Analyst",
+  title: "Jade Lawrence S. Arcenal — Web Developer",
   description:
-    "Junior business systems analyst bridging stakeholders and developers through requirements, DFDs, access matrices, and workflow design.",
+    "Full-stack web developer building responsive, maintainable web applications with Next.js, React, TypeScript, and modern databases.",
 };
 
 export default function RootLayout({

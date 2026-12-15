@@ -1,7 +1,5 @@
-"use client";
+import { redirect } from "next/navigation";
 
-import { AnalystDeliverables } from "@/components/corporate/AnalystDeliverables";
-
-export default function CorporateGovernancePage() {
-  return <AnalystDeliverables />;
+export default function CorporateGovernanceRedirectPage() {
+  redirect("/systems/corporate/projects");
 }

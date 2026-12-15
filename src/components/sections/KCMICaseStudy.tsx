@@ -143,7 +143,7 @@ export function KCMICaseStudy() {
           ].map((tab) => (
             <button
               key={tab.id}
-              onClick={() => setActiveTab(tab.id as any)}
+              onClick={() => setActiveTab(tab.id as "overview" | "schema" | "api")}
               className={`flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-md transition-all ${
                 activeTab === tab.id
                   ? "bg-white text-neutral-900 shadow-sm"
@@ -293,7 +293,7 @@ function OverviewContent() {
           mobile scanner.
         </p>
         <p>
-          <strong className="text-neutral-900">What I'd change:</strong> Add
+          <strong className="text-neutral-900">What I&apos;d change:</strong> Add
           automated email reminders for overdue books. Implement better
           analytics dashboard for librarians to track popular books and predict
           demand.

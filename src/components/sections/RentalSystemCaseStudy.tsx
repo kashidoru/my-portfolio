@@ -78,7 +78,7 @@ export function RentalSystemCaseStudy() {
           ].map((tab) => (
             <button
               key={tab.id}
-              onClick={() => setActiveTab(tab.id as any)}
+              onClick={() => setActiveTab(tab.id as "overview" | "schema")}
               className={`flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-md transition-all ${
                 activeTab === tab.id
                   ? "bg-white text-neutral-900 shadow-sm"

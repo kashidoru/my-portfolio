@@ -339,3 +339,75 @@ h6 {
 .animate-marquee {
   animation: marquee 20s linear infinite;
 }
+
+/* ========================================
+   MOBILE RESPONSIVE HELPERS
+   ======================================== */
+
+/* Prevent horizontal overflow */
+html,
+body {
+  overflow-x: hidden;
+}
+
+/* Scroll padding for sticky header compensation */
+html {
+  scroll-padding-top: 80px;
+}
+
+/* Mobile-safe overflow containers for inline-style content */
+@media (max-width: 600px) {
+  .mobile-scroll-x {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .mobile-scroll-x::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Mobile drawer sidebar utilities */
+.sidebar-drawer {
+  transform: translateX(-100%);
+  transition: transform 0.28s ease;
+}
+.sidebar-drawer.open {
+  transform: translateX(0);
+}
+
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 150;
+}
+.sidebar-overlay.show {
+  display: block;
+}
+
+/* Mobile nav button */
+.mob-nav-btn {
+  display: none;
+}
+@media (max-width: 1024px) {
+  .mob-nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-surface);
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--color-text-muted);
+    position: fixed;
+    bottom: 24px;
+    left: 20px;
+    z-index: 300;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  }
+}

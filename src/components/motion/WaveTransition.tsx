@@ -27,21 +27,19 @@ function generateWavePath(width: number, height: number, amplitude: number, phas
 export function WaveTransition({ children }: WaveTransitionProps) {
   const pathname = usePathname();
   const isSystems = pathname === "/systems";
+  const direction: "forward" | "backward" = isSystems ? "forward" : "backward";
   const [isTransitioning, setIsTransitioning] = useState(false);
-  const [direction, setDirection] = useState<"forward" | "backward">("forward");
 
   useEffect(() => {
-    // Determine transition direction
-    if (isSystems) {
-      setDirection("forward"); // Portfolio -> Systems (right to left wave)
-    } else {
-      setDirection("backward"); // Systems -> Portfolio (left to right wave)
-    }
-    
-    setIsTransitioning(true);
+    const frame = window.requestAnimationFrame(() => {
+      setIsTransitioning(true);
+    });
     const timer = setTimeout(() => setIsTransitioning(false), 800);
-    return () => clearTimeout(timer);
-  }, [pathname, isSystems]);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      clearTimeout(timer);
+    };
+  }, [pathname]);
 
   const waveVariants = {
     initial: (direction: "forward" | "backward") => ({

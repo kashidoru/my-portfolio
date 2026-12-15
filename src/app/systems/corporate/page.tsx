@@ -1,212 +1,93 @@
 "use client";
 
 import Link from "next/link";
-
-type StatCard = {
-  label: string;
-  value: string;
-  sub: string;
-  accent?: boolean;
-};
-
-type ModuleCard = {
-  title: string;
-  desc: string;
-  cta: string;
-  href: string;
-};
-
-class CorporateOverviewPageModel {
-  public getHeader(): { title: string; subtitle: string } {
-    return {
-      title: "Systems Portfolio — Corporate View",
-      subtitle:
-        "Navigate modules like an internal dashboard. Each module is a standalone page with its own purpose and artifacts.",
-    };
-  }
-
-  public getStats(): StatCard[] {
-    return [
-      {
-        label: "DFDs Produced",
-        value: "29",
-        sub: "Context · L0 · L1",
-        accent: true,
-      },
-      { label: "User Roles Mapped", value: "7", sub: "Across 2 systems" },
-      { label: "Workflow States", value: "19", sub: "Explicitly modeled" },
-      { label: "DB Models", value: "18", sub: "Normalized schema" },
-      { label: "Systems", value: "2", sub: "Analyzed & deployed" },
-    ];
-  }
-
-  public getModules(): ModuleCard[] {
-    return [
-      {
-        title: "Governance Toolkit",
-        desc: "Role Access Matrix, Requirements Traceability, Status Flow, and DFD artifacts — packaged as analyst deliverables.",
-        cta: "Open deliverables →",
-        href: "/systems/corporate/governance",
-      },
-      {
-        title: "Projects",
-        desc: "Case studies framed as systems: problem, requirements, analyst deliverables, decisions, and outcomes.",
-        cta: "View projects →",
-        href: "/systems/corporate/projects",
-      },
-      {
-        title: "Architecture",
-        desc: "How I structure systems and why: layers, boundaries, trade-offs, and the reasoning behind each decision.",
-        cta: "Open architecture →",
-        href: "/systems/corporate/architecture",
-      },
-      {
-        title: "API & Database",
-        desc: "Reference-style API documentation, schema models, enum states, and data modeling principles.",
-        cta: "Open API module →",
-        href: "/systems/corporate/api-database",
-      },
-    ];
-  }
-}
-
-function StatCardView({ card }: { card: StatCard }) {
-  return (
-    <div
-      style={{
-        background: "#ffffff",
-        border: "1px solid #e2e8f0",
-        padding: "16px 18px",
-        borderRadius: "6px",
-      }}
-    >
-      <div
-        style={{
-          fontSize: "11px",
-          fontWeight: 500,
-          letterSpacing: "0.06em",
-          textTransform: "uppercase",
-          color: "#94a3b8",
-          marginBottom: "8px",
-        }}
-      >
-        {card.label}
-      </div>
-      <div
-        style={{
-          fontSize: "28px",
-          fontWeight: 700,
-          color: card.accent ? "#2563eb" : "#0f172a",
-          lineHeight: 1,
-          marginBottom: "4px",
-          fontFamily: "var(--font-ibm-mono)",
-        }}
-      >
-        {card.value}
-      </div>
-      <div style={{ fontSize: "11px", color: "#94a3b8" }}>{card.sub}</div>
-    </div>
-  );
-}
-
-function ModuleCardView({ card }: { card: ModuleCard }) {
-  return (
-    <div
-      style={{
-        background: "#ffffff",
-        border: "1px solid #e2e8f0",
-        borderRadius: "6px",
-        padding: "20px",
-        transition: "all 0.15s",
-      }}
-    >
-      <div
-        style={{
-          fontSize: "14px",
-          fontWeight: 600,
-          color: "#0f172a",
-          marginBottom: "6px",
-        }}
-      >
-        {card.title}
-      </div>
-      <div
-        style={{
-          fontSize: "12px",
-          color: "#475569",
-          lineHeight: 1.6,
-          marginBottom: "16px",
-        }}
-      >
-        {card.desc}
-      </div>
-      <Link
-        href={card.href}
-        style={{
-          display: "inline-block",
-          fontSize: "12px",
-          fontWeight: 600,
-          background: "#2563eb",
-          color: "#ffffff",
-          padding: "7px 16px",
-          border: "none",
-          borderRadius: "4px",
-          cursor: "pointer",
-          transition: "background 0.15s",
-          textDecoration: "none",
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.background = "#1d4ed8";
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.background = "#2563eb";
-        }}
-      >
-        {card.cta}
-      </Link>
-    </div>
-  );
-}
+import { developerProfile } from "@/models/PortfolioData";
 
 export default function CorporateOverviewPage() {
-  const model = new CorporateOverviewPageModel();
-  const header = model.getHeader();
-  const stats = model.getStats();
-  const modules = model.getModules();
+  const stats = [
+    { label: "Projects", value: "3", sub: "Web & mobile builds", accent: true },
+    { label: "Live Clients", value: "2", sub: "Production usage" },
+    { label: "Core Stack", value: "Next.js", sub: "React · TypeScript" },
+    { label: "Deployment", value: "Vercel", sub: "CI/CD ready" },
+  ];
+
+  const modules = [
+    {
+      title: "Projects",
+      desc: "Shipped web applications, UI previews, outcomes, and live links.",
+      cta: "View projects →",
+      href: "/systems/corporate/projects",
+    },
+    {
+      title: "Architecture",
+      desc: "System structure, frontend/API boundaries, and practical tradeoffs.",
+      cta: "Open architecture →",
+      href: "/systems/corporate/architecture",
+    },
+    {
+      title: "About",
+      desc: "Background, internship experience, and core web engineering stack.",
+      cta: "Read profile →",
+      href: "/systems/corporate/about",
+    },
+    {
+      title: "Contact",
+      desc: "Direct email, GitHub profile, and availability for Web Developer roles.",
+      cta: "Get in touch →",
+      href: "/systems/corporate/contact",
+    },
+  ];
 
   return (
-    <div>
-      <div style={{ marginBottom: "24px" }}>
-        <div style={{ fontSize: "20px", fontWeight: 600, color: "#0f172a" }}>
-          {header.title}
-        </div>
-        <div style={{ fontSize: "13px", color: "#475569", marginTop: "4px" }}>
-          {header.subtitle}
-        </div>
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-xl font-semibold text-[#0f172a]">
+          {developerProfile.getName()} — Workspace
+        </h1>
+        <p className="text-sm text-[#475569] mt-1">
+          Structured overview of projects, architecture, and contact details.
+        </p>
       </div>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(5, 1fr)",
-          gap: "12px",
-          marginBottom: "24px",
-        }}
-      >
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {stats.map((s) => (
-          <StatCardView key={s.label} card={s} />
+          <div
+            key={s.label}
+            className="bg-white border border-[#e2e8f0] rounded-md p-4"
+          >
+            <div className="text-[11px] font-medium uppercase tracking-wider text-[#64748b] mb-1.5">
+              {s.label}
+            </div>
+            <div
+              className="text-2xl font-bold leading-none mb-1 font-mono"
+              style={{ color: s.accent ? "#2563eb" : "#0f172a" }}
+            >
+              {s.value}
+            </div>
+            <div className="text-xs text-[#64748b]">{s.sub}</div>
+          </div>
         ))}
       </div>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: "16px",
-        }}
-      >
+      <div className="grid md:grid-cols-2 gap-4">
         {modules.map((m) => (
-          <ModuleCardView key={m.title} card={m} />
+          <div
+            key={m.title}
+            className="bg-white border border-[#e2e8f0] rounded-md p-5 flex flex-col justify-between gap-4"
+          >
+            <div>
+              <h2 className="text-sm font-semibold text-[#0f172a] mb-1.5">
+                {m.title}
+              </h2>
+              <p className="text-xs text-[#475569] leading-relaxed">{m.desc}</p>
+            </div>
+            <Link
+              href={m.href}
+              className="inline-block w-fit text-xs font-semibold bg-[#2563eb] text-white px-4 py-2 rounded no-underline hover:bg-[#1d4ed8] transition-colors"
+            >
+              {m.cta}
+            </Link>
+          </div>
         ))}
       </div>
     </div>

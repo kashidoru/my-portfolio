@@ -31,7 +31,7 @@ export function ProductThinkingQuotes() {
         >
           <Quote className="w-5 h-5 opacity-40 flex-shrink-0 mt-1" />
           <div>
-            <p className="font-medium text-lg italic">"{quote.text}"</p>
+            <p className="font-medium text-lg italic">&ldquo;{quote.text}&rdquo;</p>
             <p className="text-sm opacity-50 mt-1">{quote.context}</p>
           </div>
         </motion.div>
