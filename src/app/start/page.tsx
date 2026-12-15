@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useMode } from "@/context/ModeContext";
 import { Mode } from "@/types";
 import { TransitionLink } from "@/components/motion/TransitionLink";
@@ -84,6 +85,7 @@ class ModeLandingCatalog {
 }
 
 export default function StartPage() {
+  const router = useRouter();
   const { setModeWithTransition } = useMode();
   const [pendingMode, setPendingMode] = useState<Mode | null>(null);
 
@@ -96,6 +98,15 @@ export default function StartPage() {
     document.documentElement.setAttribute("data-mode", "public");
   }, []);
 
+  // Prefetch all mode routes for instant navigation
+  useEffect(() => {
+    const modePaths = [
+      "/systems", // brand, advertising, ecommerce
+      "/systems/corporate", // corporate
+    ];
+    modePaths.forEach((path) => router.prefetch(path));
+  }, [router]);
+
   const handleSelectMode = async (targetMode: Mode) => {
     if (pendingMode) return;
     setPendingMode(targetMode);
@@ -104,6 +115,11 @@ export default function StartPage() {
     } finally {
       setPendingMode(null);
     }
+  };
+
+  const handleHoverMode = (targetMode: Mode) => {
+    const path = targetMode === "corporate" ? "/systems/corporate" : "/systems";
+    router.prefetch(path);
   };
 
   return (
@@ -216,6 +232,7 @@ export default function StartPage() {
                   type="button"
                   disabled={Boolean(pendingMode)}
                   onClick={() => void handleSelectMode(c.mode)}
+                  onMouseEnter={() => handleHoverMode(c.mode)}
                   className="group w-full text-left flex items-stretch rounded-lg border border-[#e2e1db] bg-white overflow-hidden transition-all duration-200 hover:translate-x-1 hover:shadow-md cursor-pointer disabled:opacity-70"
                   style={{
                     borderColor: isSelecting ? c.accent : undefined,
