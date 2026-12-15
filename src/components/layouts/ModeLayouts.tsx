@@ -189,6 +189,27 @@ export function CorporateLayout({ children }: LayoutProps) {
     { label: "Contact", href: "/systems/corporate/contact", icon: "05" },
   ];
 
+  // Generate breadcrumbs
+  const getBreadcrumbs = () => {
+    const pathSegments = pathname.split("/").filter(Boolean);
+    if (pathSegments.length < 3) return null;
+
+    const breadcrumbs = [
+      { label: "Workspace", href: "/systems/corporate" },
+    ];
+
+    if (pathSegments[3]) {
+      const item = sidebarItems.find(i => i.href === pathname);
+      if (item) {
+        breadcrumbs.push({ label: item.label, href: item.href });
+      }
+    }
+
+    return breadcrumbs;
+  };
+
+  const breadcrumbs = getBreadcrumbs();
+
   return (
     <div
       className="min-h-screen flex flex-col bg-[#f8fafc]"
@@ -232,13 +253,13 @@ export function CorporateLayout({ children }: LayoutProps) {
 
       <div className="flex flex-1">
         <div
-          className={`sidebar-overlay md:hidden ${sidebarOpen ? "show" : ""}`}
+          className={`sidebar-overlay hidden ${sidebarOpen ? "show" : ""}`}
           onClick={() => setSidebarOpen(false)}
         />
 
         <button
           type="button"
-          className="mob-nav-btn md:hidden"
+          className="mob-nav-btn hidden"
           onClick={() => setSidebarOpen(!sidebarOpen)}
           aria-label={sidebarOpen ? "Close navigation" : "Open navigation"}
         >
@@ -246,9 +267,7 @@ export function CorporateLayout({ children }: LayoutProps) {
         </button>
 
         <aside
-          className={`shrink-0 sidebar-drawer md:translate-x-0 md:block ${
-            sidebarOpen ? "open" : ""
-          }`}
+          className="shrink-0"
           style={{
             backgroundColor: "#0f172a",
             position: "fixed",
@@ -281,7 +300,6 @@ export function CorporateLayout({ children }: LayoutProps) {
                   <Link
                     key={item.href}
                     href={item.href}
-                    onClick={() => setSidebarOpen(false)}
                     className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm no-underline transition-all duration-200"
                     style={{
                       color: active ? "#ffffff" : "#94a3b8",
@@ -306,9 +324,30 @@ export function CorporateLayout({ children }: LayoutProps) {
 
         <main
           id="main-content"
-          className="flex-1 p-6 md:p-8 md:ml-[260px]"
+          className="flex-1 p-6 md:p-8 ml-[260px]"
         >
-          <div className="mx-auto max-w-5xl">{children}</div>
+          <div className="mx-auto max-w-5xl">
+            {breadcrumbs && (
+              <nav className="flex items-center gap-2 text-xs mb-6">
+                {breadcrumbs.map((crumb, idx) => (
+                  <span key={crumb.href} className="flex items-center gap-2">
+                    {idx > 0 && (
+                      <svg className="w-4 h-4 text-[#94a3b8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    )}
+                    <Link
+                      href={crumb.href}
+                      className="text-[#64748b] hover:text-[#2563eb] no-underline transition-colors"
+                    >
+                      {crumb.label}
+                    </Link>
+                  </span>
+                ))}
+              </nav>
+            )}
+            {children}
+          </div>
         </main>
       </div>
     </div>
