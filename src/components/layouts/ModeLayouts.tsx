@@ -174,7 +174,7 @@ export function AdvertisingLayout({ children }: LayoutProps) {
 
 export function CorporateLayout({ children }: LayoutProps) {
   const pathname = usePathname();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
   const contact = developerProfile.getContact();
 
   const sidebarItems = [
@@ -232,6 +232,13 @@ export function CorporateLayout({ children }: LayoutProps) {
           }}
           rightSlot={
             <>
+              <button
+                type="button"
+                onClick={() => setSidebarOpen(!sidebarOpen)}
+                className="text-xs text-[#475569] no-underline px-3 py-2 border border-[#e2e8f0] rounded-lg hover:border-[#2563eb] hover:text-[#2563eb] transition-colors font-medium mr-2 cursor-pointer"
+              >
+                {sidebarOpen ? "Hide Menu" : "Show Menu"}
+              </button>
               <a
                 href={contact.github}
                 target="_blank"
@@ -252,22 +259,8 @@ export function CorporateLayout({ children }: LayoutProps) {
       </div>
 
       <div className="flex flex-1">
-        <div
-          className={`sidebar-overlay hidden ${sidebarOpen ? "show" : ""}`}
-          onClick={() => setSidebarOpen(false)}
-        />
-
-        <button
-          type="button"
-          className="mob-nav-btn hidden"
-          onClick={() => setSidebarOpen(!sidebarOpen)}
-          aria-label={sidebarOpen ? "Close navigation" : "Open navigation"}
-        >
-          {sidebarOpen ? "✕" : "☰"}
-        </button>
-
         <aside
-          className="shrink-0"
+          className="shrink-0 transition-transform duration-300 ease-in-out"
           style={{
             backgroundColor: "#0f172a",
             position: "fixed",
@@ -278,6 +271,7 @@ export function CorporateLayout({ children }: LayoutProps) {
             borderRight: "1px solid #1e293b",
             overflowY: "auto",
             zIndex: 40,
+            transform: sidebarOpen ? "translateX(0)" : "translateX(-100%)",
           }}
         >
           <div className="h-full flex flex-col py-5">
@@ -324,7 +318,8 @@ export function CorporateLayout({ children }: LayoutProps) {
 
         <main
           id="main-content"
-          className="flex-1 p-6 md:p-8 ml-[260px]"
+          className="flex-1 p-6 md:p-8 transition-all duration-300 ease-in-out"
+          style={{ marginLeft: sidebarOpen ? "260px" : "0" }}
         >
           <div className="mx-auto max-w-5xl">
             {breadcrumbs && (
