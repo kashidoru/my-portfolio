@@ -232,13 +232,13 @@ export function CorporateLayout({ children }: LayoutProps) {
 
       <div className="flex flex-1">
         <div
-          className={`sidebar-overlay lg:hidden ${sidebarOpen ? "show" : ""}`}
+          className={`sidebar-overlay md:hidden ${sidebarOpen ? "show" : ""}`}
           onClick={() => setSidebarOpen(false)}
         />
 
         <button
           type="button"
-          className="mob-nav-btn lg:hidden"
+          className="mob-nav-btn md:hidden"
           onClick={() => setSidebarOpen(!sidebarOpen)}
           aria-label={sidebarOpen ? "Close navigation" : "Open navigation"}
         >
@@ -246,7 +246,7 @@ export function CorporateLayout({ children }: LayoutProps) {
         </button>
 
         <aside
-          className={`shrink-0 sidebar-drawer lg:translate-x-0 lg:block ${
+          className={`shrink-0 sidebar-drawer md:translate-x-0 md:block ${
             sidebarOpen ? "open" : ""
           }`}
           style={{
@@ -306,7 +306,7 @@ export function CorporateLayout({ children }: LayoutProps) {
 
         <main
           id="main-content"
-          className="flex-1 p-6 md:p-8 lg:ml-[260px]"
+          className="flex-1 p-6 md:p-8 md:ml-[260px]"
         >
           <div className="mx-auto max-w-5xl">{children}</div>
         </main>

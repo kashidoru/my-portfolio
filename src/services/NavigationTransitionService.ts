@@ -219,7 +219,7 @@ class NavigationTransitionService {
 
       if (params.onNavigate) {
         params.onNavigate();
-        await this.waitForPath(params.targetPath, 900);
+        await this.waitForPath(params.targetPath, 300);
       } else {
         await this.wait(40);
       }
