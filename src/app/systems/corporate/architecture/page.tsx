@@ -41,68 +41,75 @@ export default function CorporateArchitecturePage() {
   ];
 
   return (
-    <div className="space-y-5">
-      <div>
-        <h1 className="text-xl font-semibold text-[#0f172a]">Architecture</h1>
-        <p className="text-sm text-[#475569] mt-1">
-          Practical system structure and key technical choices across projects.
+    <div className="space-y-8">
+      <div className="pb-6 border-b border-[#e2e8f0]">
+        <div className="flex items-center gap-3 mb-2">
+          <div className="h-8 w-1 bg-[#2563eb] rounded-full" />
+          <h1 className="text-2xl font-semibold text-[#0f172a]">Architecture</h1>
+        </div>
+        <p className="text-sm text-[#64748b] ml-4">
+          System structure, technical stack, and key engineering decisions across projects
         </p>
       </div>
 
       {systems.map((sys) => (
         <div
           key={sys.title}
-          className="bg-white border border-[#e2e8f0] rounded-md overflow-hidden"
+          className="bg-white border border-[#e2e8f0] rounded-lg overflow-hidden hover:shadow-md transition-shadow"
         >
-          <div className="px-5 py-3.5 border-b border-[#e2e8f0] bg-[#f8fafc] flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-[#0f172a]">
+          <div className="px-6 py-4 border-b border-[#e2e8f0] bg-gradient-to-r from-[#f8fafc] to-white flex items-center justify-between gap-4">
+            <h2 className="text-base font-semibold text-[#0f172a]">
               {sys.title}
             </h2>
-            <span className="text-[11px] font-medium text-[#1d4ed8] bg-[#dbeafe] px-2.5 py-0.5 rounded">
+            <span className="text-xs font-semibold text-[#1d4ed8] bg-[#dbeafe] px-3 py-1 rounded-full">
               {sys.badge}
             </span>
           </div>
 
-          <div className="p-5 flex flex-wrap items-center gap-3">
-            {sys.nodes.map((node, idx) => (
-              <div key={node.name} className="flex items-center gap-3">
-                <div
-                  className="px-4 py-2.5 rounded-md border text-center min-w-[110px]"
-                  style={{
-                    background: node.primary ? "#eff6ff" : "#f8fafc",
-                    borderColor: node.primary ? "#93c5fd" : "#e2e8f0",
-                  }}
-                >
-                  <div className="text-xs font-semibold text-[#0f172a]">
-                    {node.name}
+          <div className="p-6">
+            <div className="flex flex-wrap items-center gap-3">
+              {sys.nodes.map((node, idx) => (
+                <div key={node.name} className="flex items-center gap-3">
+                  <div
+                    className="px-5 py-3 rounded-lg border text-center min-w-[120px] shadow-sm"
+                    style={{
+                      background: node.primary ? "#eff6ff" : "#f8fafc",
+                      borderColor: node.primary ? "#93c5fd" : "#e2e8f0",
+                    }}
+                  >
+                    <div className="text-sm font-semibold text-[#0f172a]">
+                      {node.name}
+                    </div>
+                    <div className="text-xs text-[#64748b] mt-1">{node.role}</div>
                   </div>
-                  <div className="text-[10px] text-[#64748b]">{node.role}</div>
+                  {idx < sys.nodes.length - 1 && (
+                    <svg className="w-5 h-5 text-[#94a3b8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  )}
                 </div>
-                {idx < sys.nodes.length - 1 && (
-                  <span className="text-[#94a3b8] text-sm">→</span>
-                )}
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       ))}
 
-      <div className="bg-white border border-[#e2e8f0] rounded-md overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-[#e2e8f0] bg-[#f8fafc]">
-          <h2 className="text-sm font-semibold text-[#0f172a]">
+      <div className="bg-white border border-[#e2e8f0] rounded-lg overflow-hidden">
+        <div className="px-6 py-4 border-b border-[#e2e8f0] bg-gradient-to-r from-[#f8fafc] to-white">
+          <h2 className="text-base font-semibold text-[#0f172a]">
             Key Engineering Decisions
           </h2>
         </div>
-        <div className="p-5 grid md:grid-cols-3 gap-4">
+        <div className="p-6 grid md:grid-cols-3 gap-5">
           {decisions.map((d) => (
             <div
               key={d.q}
-              className="border border-[#e2e8f0] rounded-md p-4 bg-[#f8fafc]"
+              className="border border-[#e2e8f0] rounded-lg p-5 bg-[#f8fafc] hover:border-[#2563eb] transition-colors"
             >
-              <div className="text-xs font-semibold text-[#2563eb] mb-1.5">
+              <div className="text-xs font-semibold text-[#2563eb] mb-2 uppercase tracking-wider">
                 {d.q}
               </div>
-              <p className="text-xs text-[#475569] leading-relaxed">{d.a}</p>
+              <p className="text-sm text-[#475569] leading-relaxed">{d.a}</p>
             </div>
           ))}
         </div>
