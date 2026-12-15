@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, useState } from "react";
+import { ReactNode, useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ModeBar } from "@/components/ui/ModeBar";
@@ -175,7 +175,24 @@ export function AdvertisingLayout({ children }: LayoutProps) {
 export function CorporateLayout({ children }: LayoutProps) {
   const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [mounted, setMounted] = useState(false);
   const contact = developerProfile.getContact();
+
+  // Initialize sidebar state from localStorage and set mounted
+  useEffect(() => {
+    const savedState = localStorage.getItem("corporate-sidebar-open");
+    if (savedState !== null) {
+      setSidebarOpen(savedState === "true");
+    }
+    setMounted(true);
+  }, []);
+
+  // Save sidebar state to localStorage when it changes
+  useEffect(() => {
+    if (mounted) {
+      localStorage.setItem("corporate-sidebar-open", String(sidebarOpen));
+    }
+  }, [sidebarOpen, mounted]);
 
   const sidebarItems = [
     { label: "Overview", href: "/systems/corporate", icon: "01" },
@@ -271,7 +288,8 @@ export function CorporateLayout({ children }: LayoutProps) {
             borderRight: "1px solid #1e293b",
             overflowY: "auto",
             zIndex: 40,
-            transform: sidebarOpen ? "translateX(0)" : "translateX(-100%)",
+            transform: mounted && sidebarOpen ? "translateX(0)" : mounted && !sidebarOpen ? "translateX(-100%)" : "translateX(0)",
+            opacity: mounted ? 1 : 0,
           }}
         >
           <div className="h-full flex flex-col py-5">
@@ -319,7 +337,7 @@ export function CorporateLayout({ children }: LayoutProps) {
         <main
           id="main-content"
           className="flex-1 p-6 md:p-8 transition-all duration-300 ease-in-out"
-          style={{ marginLeft: sidebarOpen ? "260px" : "0" }}
+          style={{ marginLeft: mounted && sidebarOpen ? "260px" : mounted && !sidebarOpen ? "0" : "260px" }}
         >
           <div className="mx-auto max-w-5xl">
             {breadcrumbs && (
